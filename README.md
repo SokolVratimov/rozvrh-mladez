@@ -183,6 +183,12 @@ než Z v tabulce CVF, web ho do tabulky přičte sám: Z + 1, body podle klíče
 (při rovnosti rozhodují body z posledního turnaje) a pod tabulkou poznámku. Jakmile CVF vrátí stejný počet
 turnajů, zobrazují se jen data ze serveru.
 
+Když je kolo dohrané jen v některých skupinách (např. v jedné skupině chybí výsledek zápasu), uloží skript
+`roundGroupsComplete`: `{"3": ["A", "B", "D", "E"]}` – písmena už dohraných skupin. Web pak kolo přičte jen
+týmům z těchto skupin; ostatní zůstanou na původním Z, dokud se jejich skupina nedohraje. Body za umístění
+jsou dané pořadím skupin, takže je nedohrané skupiny neovlivní. Kolo se takto zapíše jen tehdy, když mají
+tabulku všechny jeho skupiny.
+
 **Názvy týmů:** tabulky používají názvy týmů tak, jak jsou uvedené v zápasech (např. „TJ Sokol F-M "B"“ místo
 „T.J. Sokol Frýdek - Místek "B"“). Tabulka skupiny bere názvy ze zápasů skupiny; hlavní tabulka bez vlastních
 zápasů dostane od skriptu `teamNames` (`{teamId: název}`) ze zápasů všech kol (platí název z posledního kola). Názvy už uložené v JSON se při dalším stažení použijí znovu –
