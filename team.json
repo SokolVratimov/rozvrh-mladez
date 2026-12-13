@@ -12663,7 +12663,7 @@
                 "matchId": 936988,
                 "matchStart": "2026-12-13T14:00:00+01:00",
                 "note": "",
-                "result": "",
+                "result": "1:3 (-17,22,-19,-19)",
                 "round": 4,
                 "shortNote": "",
                 "withinRange": true
@@ -14181,11 +14181,11 @@
                   },
                   {
                     "column": 2,
-                    "value": "19"
+                    "value": "20"
                   },
                   {
                     "column": 3,
-                    "value": "4"
+                    "value": "5"
                   },
                   {
                     "column": 4,
@@ -14205,15 +14205,15 @@
                   },
                   {
                     "column": 8,
-                    "value": "22:45"
+                    "value": "25:46"
                   },
                   {
                     "column": 9,
-                    "value": "1302:1517"
+                    "value": "1399:1597"
                   },
                   {
                     "column": 10,
-                    "value": "17"
+                    "value": "20"
                   }
                 ],
                 "error": null,
@@ -14231,7 +14231,7 @@
                   },
                   {
                     "column": 2,
-                    "value": "19"
+                    "value": "20"
                   },
                   {
                     "column": 3,
@@ -14247,7 +14247,7 @@
                   },
                   {
                     "column": 6,
-                    "value": "11"
+                    "value": "12"
                   },
                   {
                     "column": 7,
@@ -14255,11 +14255,11 @@
                   },
                   {
                     "column": 8,
-                    "value": "25:47"
+                    "value": "26:50"
                   },
                   {
                     "column": 9,
-                    "value": "1413:1651"
+                    "value": "1493:1748"
                   },
                   {
                     "column": 10,
@@ -20852,5 +20852,5 @@
     "start": null,
     "total": 6
   },
-  "updated": "2026-12-13T12:34+01:00"
+  "updated": "2026-12-13T14:37+01:00"
 }
