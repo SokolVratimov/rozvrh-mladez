@@ -17086,7 +17086,7 @@
               "master": true,
               "name": "Krajský přebor Moravskoslezského kraje dívek U14",
               "parentId": 15026,
-              "publicGroupCount": 23,
+              "publicGroupCount": 25,
               "region": "Moravskoslezský",
               "regionalCategory": "Krajský přebor U14",
               "season": "2026/27",
@@ -20852,5 +20852,5 @@
     "start": null,
     "total": 6
   },
-  "updated": "2026-12-13T12:12+01:00"
+  "updated": "2026-12-13T12:24+01:00"
 }
