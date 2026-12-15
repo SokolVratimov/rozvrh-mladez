@@ -17073,6 +17073,379 @@
         {
           "collection": [
             {
+              "account": 8006,
+              "application": true,
+              "category": "U16Z",
+              "certification": 0,
+              "code": "OV-U16Z",
+              "competitionCategory": "Krajská",
+              "competitionSortType": null,
+              "endDate": "2027-01-31T00:00:00+01:00",
+              "id": 18795,
+              "lpd": 200,
+              "master": true,
+              "name": "okresní přebor kategorie U16Z Ostrava",
+              "parentId": 15376,
+              "publicGroupCount": 1,
+              "region": "Moravskoslezský",
+              "regionalCategory": null,
+              "season": "2026/27",
+              "showOnWeb": true,
+              "termDate": "2026-12-15T00:00:00+01:00",
+              "type": "C",
+              "volleyId": 0
+            }
+          ],
+          "metaData": {
+            "count": 20,
+            "sort": null,
+            "start": null,
+            "total": 1
+          }
+        }
+      ],
+      "field": "Sokolovna Vratimov, Sokolská 290/16, 73932",
+      "id": 95706,
+      "leagueGroups": [
+        {
+          "competitionId": 18795,
+          "competitionName": "okresní přebor kategorie U16Z Ostrava",
+          "competitionSeason": "2026/27",
+          "groupEndDate": "2027-05-31T00:00:00+02:00",
+          "groupId": 30455,
+          "groupName": "Okresní přebor žactva U16Z",
+          "groupStartDate": "2026-12-01T00:00:00+01:00",
+          "poradatel": "",
+          "schedule": {
+            "allowSportsField": false,
+            "responseData": [],
+            "showHallColumn": true
+          },
+          "scoreboard": {
+            "columns": [
+              {
+                "column": 0,
+                "value": "p."
+              },
+              {
+                "column": 1,
+                "value": "družstvo"
+              },
+              {
+                "column": 2,
+                "value": "utkání"
+              },
+              {
+                "column": 3,
+                "value": "V3"
+              },
+              {
+                "column": 4,
+                "value": "V2"
+              },
+              {
+                "column": 5,
+                "value": "P1"
+              },
+              {
+                "column": 6,
+                "value": "P0"
+              },
+              {
+                "column": 7,
+                "value": "K"
+              },
+              {
+                "column": 8,
+                "value": "sety"
+              },
+              {
+                "column": 9,
+                "value": "míče"
+              },
+              {
+                "column": 10,
+                "value": "body"
+              }
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "column": 0,
+                    "value": "1."
+                  },
+                  {
+                    "column": 1,
+                    "value": "Tělocvičná Jednota Sokol Vratimov \"C\""
+                  },
+                  {
+                    "column": 2,
+                    "value": "0"
+                  },
+                  {
+                    "column": 3,
+                    "value": "0"
+                  },
+                  {
+                    "column": 4,
+                    "value": "0"
+                  },
+                  {
+                    "column": 5,
+                    "value": "0"
+                  },
+                  {
+                    "column": 6,
+                    "value": "0"
+                  },
+                  {
+                    "column": 7,
+                    "value": "0"
+                  },
+                  {
+                    "column": 8,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 9,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 10,
+                    "value": "0"
+                  }
+                ],
+                "error": null,
+                "teamId": 95706
+              },
+              {
+                "cells": [
+                  {
+                    "column": 0,
+                    "value": "2."
+                  },
+                  {
+                    "column": 1,
+                    "value": "Tělocvičná jednota Sokol Poruba"
+                  },
+                  {
+                    "column": 2,
+                    "value": "0"
+                  },
+                  {
+                    "column": 3,
+                    "value": "0"
+                  },
+                  {
+                    "column": 4,
+                    "value": "0"
+                  },
+                  {
+                    "column": 5,
+                    "value": "0"
+                  },
+                  {
+                    "column": 6,
+                    "value": "0"
+                  },
+                  {
+                    "column": 7,
+                    "value": "0"
+                  },
+                  {
+                    "column": 8,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 9,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 10,
+                    "value": "0"
+                  }
+                ],
+                "error": null,
+                "teamId": 95690
+              },
+              {
+                "cells": [
+                  {
+                    "column": 0,
+                    "value": "3."
+                  },
+                  {
+                    "column": 1,
+                    "value": "Tělovýchovná jednota Sokol Stará Bělá, z.s."
+                  },
+                  {
+                    "column": 2,
+                    "value": "0"
+                  },
+                  {
+                    "column": 3,
+                    "value": "0"
+                  },
+                  {
+                    "column": 4,
+                    "value": "0"
+                  },
+                  {
+                    "column": 5,
+                    "value": "0"
+                  },
+                  {
+                    "column": 6,
+                    "value": "0"
+                  },
+                  {
+                    "column": 7,
+                    "value": "0"
+                  },
+                  {
+                    "column": 8,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 9,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 10,
+                    "value": "0"
+                  }
+                ],
+                "error": null,
+                "teamId": 95696
+              },
+              {
+                "cells": [
+                  {
+                    "column": 0,
+                    "value": "4."
+                  },
+                  {
+                    "column": 1,
+                    "value": "VK Polanka nad Odrou, z.s."
+                  },
+                  {
+                    "column": 2,
+                    "value": "0"
+                  },
+                  {
+                    "column": 3,
+                    "value": "0"
+                  },
+                  {
+                    "column": 4,
+                    "value": "0"
+                  },
+                  {
+                    "column": 5,
+                    "value": "0"
+                  },
+                  {
+                    "column": 6,
+                    "value": "0"
+                  },
+                  {
+                    "column": 7,
+                    "value": "0"
+                  },
+                  {
+                    "column": 8,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 9,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 10,
+                    "value": "0"
+                  }
+                ],
+                "error": null,
+                "teamId": 95695
+              },
+              {
+                "cells": [
+                  {
+                    "column": 0,
+                    "value": "5."
+                  },
+                  {
+                    "column": 1,
+                    "value": "Volejbal Ostrava C"
+                  },
+                  {
+                    "column": 2,
+                    "value": "0"
+                  },
+                  {
+                    "column": 3,
+                    "value": "0"
+                  },
+                  {
+                    "column": 4,
+                    "value": "0"
+                  },
+                  {
+                    "column": 5,
+                    "value": "0"
+                  },
+                  {
+                    "column": 6,
+                    "value": "0"
+                  },
+                  {
+                    "column": 7,
+                    "value": "0"
+                  },
+                  {
+                    "column": 8,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 9,
+                    "value": "0:0"
+                  },
+                  {
+                    "column": 10,
+                    "value": "0"
+                  }
+                ],
+                "error": null,
+                "teamId": 95691
+              }
+            ]
+          },
+          "teamNumberInGroup": 5
+        }
+      ],
+      "letter": "C",
+      "name": "Tělocvičná Jednota Sokol Vratimov \"C\"",
+      "national": false,
+      "place": [
+        {
+          "id": 410,
+          "name": "Sokolovna"
+        }
+      ],
+      "players": [],
+      "shortName": "TJ Sokol Vratimov \"C\"",
+      "vetoId": null,
+      "volleyId": null
+    },
+    {
+      "ball": "",
+      "clubId": 10000165,
+      "code": "",
+      "competitions": [
+        {
+          "collection": [
+            {
               "account": 80,
               "application": true,
               "category": "U14Z",
@@ -21091,7 +21464,7 @@
     "count": 20,
     "sort": null,
     "start": null,
-    "total": 6
+    "total": 7
   },
-  "updated": "2026-12-13T19:53+01:00"
+  "updated": "2026-12-15T14:10+01:00"
 }
