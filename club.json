@@ -74,6 +74,19 @@
       ]
     },
     {
+      "competitionCode": "OV-U16Z",
+      "competitionId": 18795,
+      "competitionName": "okresní přebor kategorie U16Z Ostrava",
+      "teams": [
+        {
+          "teamId": 95706,
+          "teamLetter": "C",
+          "teamName": "Tělocvičná Jednota Sokol Vratimov \"C\"",
+          "teamShortName": "TJ Sokol Vratimov \"C\""
+        }
+      ]
+    },
+    {
       "competitionCode": "OV-Z",
       "competitionId": 18793,
       "competitionName": "Okresní přebor žen Ostrava",
@@ -110,6 +123,6 @@
       "userId": 22242303
     }
   ],
-  "updated": "2026-10-19T11:27+02:00",
+  "updated": "2026-12-15T14:15+01:00",
   "webUrl": "sokolvratimov.cz"
 }
