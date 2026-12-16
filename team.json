@@ -17114,11 +17114,474 @@
           "groupEndDate": "2027-05-31T00:00:00+02:00",
           "groupId": 30455,
           "groupName": "Okresní přebor žactva U16Z",
-          "groupStartDate": "2026-12-01T00:00:00+01:00",
-          "poradatel": "",
+          "groupStartDate": "2027-01-01T00:00:00+01:00",
+          "poradatel": "městský přebor kategorie U16Z",
           "schedule": {
             "allowSportsField": false,
-            "responseData": [],
+            "responseData": [
+              {
+                "guestId": null,
+                "guestName": "#6",
+                "guestPosition": 6,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "TJ Sokol Poruba"
+                  },
+                  "id": 412,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "TJ Sokol Poruba - Vřesinská 121 Ostrava - Poruba"
+                },
+                "homeId": 95690,
+                "homeName": "Tělocvičná jednota Sokol Poruba",
+                "homePosition": 1,
+                "match": 1,
+                "matchId": 962694,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 1,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95706,
+                "guestName": "TJ Sokol Vratimov \"C\"",
+                "guestPosition": 5,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "SPŠ Stavební Ostrava"
+                  },
+                  "id": 1118,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                },
+                "homeId": 95691,
+                "homeName": "Volejbal Ostrava C",
+                "homePosition": 2,
+                "match": 2,
+                "matchId": 962695,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 1,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95696,
+                "guestName": "Tělovýchovná jednota Sokol Stará Bělá, z.s.",
+                "guestPosition": 4,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sportovní hala"
+                  },
+                  "id": 119,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sportovní hala - Heleny Salichové 1275 Ostrava - Polanka nad Odrou"
+                },
+                "homeId": 95695,
+                "homeName": "VK Polanka nad Odrou, z.s.",
+                "homePosition": 3,
+                "match": 3,
+                "matchId": 962696,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 1,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95690,
+                "guestName": "Tělocvičná jednota Sokol Poruba",
+                "guestPosition": 1,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sokolovna TJ Sokol Stará Bělá"
+                  },
+                  "id": 335,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sokolovna TJ Sokol Stará Bělá - Junácká 6 Ostrava - Stará Bělá"
+                },
+                "homeId": 95696,
+                "homeName": "Tělovýchovná jednota Sokol Stará Bělá, z.s.",
+                "homePosition": 4,
+                "match": 4,
+                "matchId": 962697,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 2,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95691,
+                "guestName": "Volejbal Ostrava C",
+                "guestPosition": 2,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sportovní hala"
+                  },
+                  "id": 119,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sportovní hala - Heleny Salichové 1275 Ostrava - Polanka nad Odrou"
+                },
+                "homeId": 95695,
+                "homeName": "VK Polanka nad Odrou, z.s.",
+                "homePosition": 3,
+                "match": 5,
+                "matchId": 962698,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 2,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": null,
+                "guestName": "#6",
+                "guestPosition": 6,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sokolovna"
+                  },
+                  "id": 410,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sokolovna - Sokolská 290 Vratimov"
+                },
+                "homeId": 95706,
+                "homeName": "TJ Sokol Vratimov \"C\"",
+                "homePosition": 5,
+                "match": 6,
+                "matchId": 962699,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 2,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95691,
+                "guestName": "Volejbal Ostrava C",
+                "guestPosition": 2,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "TJ Sokol Poruba"
+                  },
+                  "id": 412,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "TJ Sokol Poruba - Vřesinská 121 Ostrava - Poruba"
+                },
+                "homeId": 95690,
+                "homeName": "Tělocvičná jednota Sokol Poruba",
+                "homePosition": 1,
+                "match": 7,
+                "matchId": 962700,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 3,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95695,
+                "guestName": "VK Polanka nad Odrou, z.s.",
+                "guestPosition": 3,
+                "hallResponse": {
+                  "hallDetail": null,
+                  "id": null,
+                  "sportsFieldDetail": null,
+                  "target": null,
+                  "type": "grey",
+                  "value": null
+                },
+                "homeId": null,
+                "homeName": "#6",
+                "homePosition": 6,
+                "match": 8,
+                "matchId": 962701,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 3,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95696,
+                "guestName": "Tělovýchovná jednota Sokol Stará Bělá, z.s.",
+                "guestPosition": 4,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sokolovna"
+                  },
+                  "id": 410,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sokolovna - Sokolská 290 Vratimov"
+                },
+                "homeId": 95706,
+                "homeName": "TJ Sokol Vratimov \"C\"",
+                "homePosition": 5,
+                "match": 9,
+                "matchId": 962702,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 3,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95690,
+                "guestName": "Tělocvičná jednota Sokol Poruba",
+                "guestPosition": 1,
+                "hallResponse": {
+                  "hallDetail": null,
+                  "id": null,
+                  "sportsFieldDetail": null,
+                  "target": null,
+                  "type": "grey",
+                  "value": null
+                },
+                "homeId": null,
+                "homeName": "#6",
+                "homePosition": 6,
+                "match": 10,
+                "matchId": 962703,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 4,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95691,
+                "guestName": "Volejbal Ostrava C",
+                "guestPosition": 2,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sokolovna"
+                  },
+                  "id": 410,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sokolovna - Sokolská 290 Vratimov"
+                },
+                "homeId": 95706,
+                "homeName": "TJ Sokol Vratimov \"C\"",
+                "homePosition": 5,
+                "match": 11,
+                "matchId": 962704,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 4,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95695,
+                "guestName": "VK Polanka nad Odrou, z.s.",
+                "guestPosition": 3,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sokolovna TJ Sokol Stará Bělá"
+                  },
+                  "id": 335,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sokolovna TJ Sokol Stará Bělá - Junácká 6 Ostrava - Stará Bělá"
+                },
+                "homeId": 95696,
+                "homeName": "Tělovýchovná jednota Sokol Stará Bělá, z.s.",
+                "homePosition": 4,
+                "match": 12,
+                "matchId": 962705,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 4,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95696,
+                "guestName": "Tělovýchovná jednota Sokol Stará Bělá, z.s.",
+                "guestPosition": 4,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "TJ Sokol Poruba"
+                  },
+                  "id": 412,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "TJ Sokol Poruba - Vřesinská 121 Ostrava - Poruba"
+                },
+                "homeId": 95690,
+                "homeName": "Tělocvičná jednota Sokol Poruba",
+                "homePosition": 1,
+                "match": 13,
+                "matchId": 962706,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 5,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95695,
+                "guestName": "VK Polanka nad Odrou, z.s.",
+                "guestPosition": 3,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "SPŠ Stavební Ostrava"
+                  },
+                  "id": 1118,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                },
+                "homeId": 95691,
+                "homeName": "Volejbal Ostrava C",
+                "homePosition": 2,
+                "match": 14,
+                "matchId": 962707,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 5,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95706,
+                "guestName": "TJ Sokol Vratimov \"C\"",
+                "guestPosition": 5,
+                "hallResponse": {
+                  "hallDetail": null,
+                  "id": null,
+                  "sportsFieldDetail": null,
+                  "target": null,
+                  "type": "grey",
+                  "value": null
+                },
+                "homeId": null,
+                "homeName": "#6",
+                "homePosition": 6,
+                "match": 15,
+                "matchId": 962708,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 5,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95690,
+                "guestName": "Tělocvičná jednota Sokol Poruba",
+                "guestPosition": 1,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "SPŠ Stavební Ostrava"
+                  },
+                  "id": 1118,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                },
+                "homeId": 95691,
+                "homeName": "Volejbal Ostrava C",
+                "homePosition": 2,
+                "match": 16,
+                "matchId": 962709,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 6,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": null,
+                "guestName": "#6",
+                "guestPosition": 6,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sportovní hala"
+                  },
+                  "id": 119,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sportovní hala - Heleny Salichové 1275 Ostrava - Polanka nad Odrou"
+                },
+                "homeId": 95695,
+                "homeName": "VK Polanka nad Odrou, z.s.",
+                "homePosition": 3,
+                "match": 17,
+                "matchId": 962710,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 6,
+                "shortNote": "",
+                "withinRange": false
+              },
+              {
+                "guestId": 95706,
+                "guestName": "TJ Sokol Vratimov \"C\"",
+                "guestPosition": 5,
+                "hallResponse": {
+                  "hallDetail": {
+                    "name": "Sokolovna TJ Sokol Stará Bělá"
+                  },
+                  "id": 335,
+                  "sportsFieldDetail": null,
+                  "target": "hall",
+                  "type": "green",
+                  "value": "Sokolovna TJ Sokol Stará Bělá - Junácká 6 Ostrava - Stará Bělá"
+                },
+                "homeId": 95696,
+                "homeName": "Tělovýchovná jednota Sokol Stará Bělá, z.s.",
+                "homePosition": 4,
+                "match": 18,
+                "matchId": 962711,
+                "matchStart": null,
+                "note": "",
+                "result": "",
+                "round": 6,
+                "shortNote": "",
+                "withinRange": false
+              }
+            ],
             "showHallColumn": true
           },
           "scoreboard": {
@@ -21466,5 +21929,5 @@
     "start": null,
     "total": 7
   },
-  "updated": "2026-12-15T14:10+01:00"
+  "updated": "2026-12-16T09:07+01:00"
 }
