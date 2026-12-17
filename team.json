@@ -17156,7 +17156,7 @@
                   "id": 1118,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "green",
+                  "type": "orange",
                   "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
                 },
                 "homeId": 95691,
@@ -17284,7 +17284,7 @@
                   "id": 1118,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "green",
+                  "type": "orange",
                   "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
                 },
                 "homeId": 95691,
@@ -17412,7 +17412,7 @@
                   "id": 1118,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "green",
+                  "type": "orange",
                   "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
                 },
                 "homeId": 95691,
@@ -17644,7 +17644,7 @@
                   "id": 1118,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "green",
+                  "type": "orange",
                   "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
                 },
                 "homeId": 95691,
@@ -17848,7 +17848,7 @@
                   "id": 1118,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "green",
+                  "type": "orange",
                   "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
                 },
                 "homeId": 95691,
@@ -22237,5 +22237,5 @@
     "start": null,
     "total": 7
   },
-  "updated": "2026-12-16T20:38+01:00"
+  "updated": "2026-12-17T01:37+01:00"
 }
