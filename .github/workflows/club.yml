@@ -1,8 +1,8 @@
 name: Stažení dat klubu z CVF API
 on:
   schedule:
-    # Každých 5 minut, posunuto oproti current.yml (2, 7, …) a team.yml (4, 9, …)
-    - cron: "1-59/5 * * * *"
+    # Každých 30 minut, posunuto oproti current.yml (2, 7, …) a team.yml (4, 9, …)
+    - cron: "1-59/30 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
