@@ -1,10 +1,6 @@
 {
-  "updated": "2026-12-20 00:05",
+  "updated": "2026-12-21 00:12",
   "days": [
-    {
-      "date": "2026-12-20",
-      "matches": []
-    },
     {
       "date": "2026-12-21",
       "matches": []
@@ -36,67 +32,11 @@
     {
       "date": "2026-12-28",
       "matches": []
+    },
+    {
+      "date": "2026-12-29",
+      "matches": []
     }
   ],
-  "past_days": [
-    {
-      "date": "2026-12-12",
-      "matches": [
-        {
-          "skupina": "MS-U14Z-T3A",
-          "cas": "09:00",
-          "cislo": "(2)",
-          "tymy": "TJ Sokol Vratimov - VKB Frýdlant n. O.",
-          "stav": "2:0 (23,19)",
-          "badge": "PLAY",
-          "href": "https://ezapis.cvf.cz/online/view.php?match=959894"
-        },
-        {
-          "skupina": "MS-U14Z-T3A",
-          "cas": "10:30",
-          "cislo": "(4)",
-          "tymy": "VO Slezská Orlice - TJ Sokol Vratimov",
-          "stav": "1:2 (19,-22,-7)",
-          "badge": "PLAY",
-          "href": "https://ezapis.cvf.cz/online/view.php?match=959896"
-        },
-        {
-          "skupina": "MS-U14Z-T3A",
-          "cas": "12:00",
-          "cislo": "(5)",
-          "tymy": "TJ Sokol Vratimov - TJ Sokol F-M \"A\"",
-          "stav": "0:2 (-23,-23)",
-          "badge": "PLAY",
-          "href": "https://ezapis.cvf.cz/online/view.php?match=959897"
-        },
-        {
-          "skupina": "MS-U14Z-T3A",
-          "cas": "13:30",
-          "cislo": "(8)",
-          "tymy": "TJ Sokol Vratimov - TJ Ostrava \"A\"",
-          "stav": "2:0 (20,17)",
-          "badge": "PLAY",
-          "href": "https://ezapis.cvf.cz/online/view.php?match=959900"
-        },
-        {
-          "skupina": "MS-U18ZA",
-          "cas": "10:00",
-          "cislo": "(76)",
-          "tymy": "TJ Odry - TJ Sokol Vratimov",
-          "stav": "0:3 (-5,-20,-11)",
-          "badge": "PLAY",
-          "href": "https://ezapis.cvf.cz/online/view.php?match=936604"
-        },
-        {
-          "skupina": "MS-U18ZA",
-          "cas": "14:00",
-          "cislo": "(80)",
-          "tymy": "TJ Odry - TJ Sokol Vratimov",
-          "stav": "0:3 (-10,-14,-8)",
-          "badge": "PLAY",
-          "href": "https://ezapis.cvf.cz/online/view.php?match=936608"
-        }
-      ]
-    }
-  ]
+  "past_days": []
 }
