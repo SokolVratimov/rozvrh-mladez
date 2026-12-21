@@ -1,0 +1,78 @@
+# Konfigurace editoru aktualit (Decap CMS), viz https://decapcms.org/docs/configuration-options/
+backend:
+  name: github
+  repo: richardcizovsky/rozvrh-mladez
+  branch: main
+  # Autoři bez práv do repa pracují ve svém forku a aktualitu posílají jako pull request.
+  # Publikovat (mergnout PR) může jen správce repa.
+  open_authoring: true
+  auth_scope: public_repo
+  # Adresa OAuth Workeru na Cloudflare (oauth/worker.js), doplň po nasazení
+  base_url: https://tjsokolvratimov-oauth.EXAMPLE.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    create: "Aktualita: nová {{slug}}"
+    update: "Aktualita: úprava {{slug}}"
+    delete: "Aktualita: smazání {{slug}}"
+    uploadMedia: "Aktualita: nahrání {{path}}"
+    deleteMedia: "Aktualita: smazání {{path}}"
+    openAuthoring: "{{message}}"
+
+# Pro lokální test: `npx decap-server` + http://localhost:8000/admin/
+local_backend: true
+
+publish_mode: editorial_workflow
+locale: cs
+site_url: https://tjsokolvratimov.cz
+display_url: https://tjsokolvratimov.cz
+logo_url: /sokol/img/sokol-logo.png
+
+media_folder: sokol/img/aktuality
+public_folder: /sokol/img/aktuality
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: aktuality
+    label: Aktuality
+    label_singular: Aktualita
+    description: Aktuality na web TJ Sokol Vratimov (stránka Sokol). Po odeslání ke kontrole aktualitu schválí správce.
+    folder: sokol/aktuality
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{nadpis}}"
+    identifier_field: nadpis
+    summary: "{{datum | date('D. M. YYYY')}} – {{nadpis}}"
+    sortable_fields: [datum, nadpis]
+    preview_path: "sokol/aktualita.html?id={{slug}}"
+    fields:
+      - { name: nadpis, label: Nadpis, widget: string }
+      - name: datum
+        label: Datum
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: D. M. YYYY
+        time_format: false
+        default: "{{now}}"
+      - { name: autor, label: Autor, widget: string, required: false }
+      - name: perex
+        label: Perex
+        hint: Nepovinné krátké shrnutí (1–2 věty). Když je vyplněné, zobrazí se v seznamu aktualit místo celého textu.
+        widget: text
+        required: false
+      - name: obrazek
+        label: Hlavní obrázek
+        hint: Nepovinné. Ideálně na šířku, max. pár MB.
+        widget: image
+        required: false
+        choose_url: false
+      - name: text
+        label: Text
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Fotogalerie TJ Sokol Vratimov – areál sokolovny, cvičení a šibřinky z let 2001–2013.">
+<link rel="canonical" href="https://tjsokolvratimov.cz/sokol/fotogalerie.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TJ Sokol Vratimov">
+<meta property="og:title" content="Fotogalerie – TJ Sokol Vratimov">
+<meta property="og:description" content="Fotogalerie TJ Sokol Vratimov – areál sokolovny, cvičení a šibřinky z let 2001–2013.">
+<meta property="og:url" content="https://tjsokolvratimov.cz/sokol/fotogalerie.html">
+<meta property="og:image" content="https://tjsokolvratimov.cz/sokol/img/sokol-logo.png">
+<title>Fotogalerie – TJ Sokol Vratimov</title>
+<link rel="icon" type="image/png" href="img/sokol-logo.png">
+<link rel="stylesheet" href="sokol.css">
+<script src="layout.js"></script>
+</head>
+<body data-stranka="fotogalerie">
+<!-- Vygenerováno ze společné šablony; hlavička, menu, panel a patička jsou v layout.js -->
+<div class="site">
+<script>sokolHlavicka()</script>
+<div class="site-content">
+<main class="content-area">
+<article class="box entry-content" id="galerie">
+<h1 class="page-title">Fotogalerie</h1>
+<p>Na této stránce naleznete fotky z dřívějších let, novější fotky jsou pak na naší <a href="https://sokolvratimov.rajce.idnes.cz/">online fotogalerii na Rajčeti</a>.</p>
+<ul class="gallery-list" id="seznam"></ul>
+<noscript><p>Pro zobrazení fotogalerie je potřeba zapnout JavaScript.</p></noscript>
+</article>
+</main>
+<script>sokolPanel()</script>
+</div>
+<script>sokolPaticka()</script>
+</div>
+<script>
+  // Galerie ze sokol/fotogalerie.json, fotky ve foto/<galerie>/ a náhledy ve foto/<galerie>/nahled/
+  const el = document.getElementById("galerie");
+  const g = new URLSearchParams(location.search).get("g");
+
+  fetch("fotogalerie.json", { cache: "no-cache" })
+    .then(r => r.json())
+    .then(({ galerie }) => {
+      const vybrana = galerie.find(x => x.id === g);
+      if (!vybrana) {
+        document.getElementById("seznam").innerHTML = galerie.map(x => {
+          const prvni = x.sekce[0].fotky[0];
+          return `<li><a href="?g=${encodeURIComponent(x.id)}">
+            <img src="foto/${x.id}/nahled/${prvni}.webp" alt="" loading="lazy">
+            <span>${sokolEsc(x.nazev)}</span></a></li>`;
+        }).join("");
+        return;
+      }
+      document.title = `${vybrana.nazev} – Fotogalerie – TJ Sokol Vratimov`;
+      const fotky = [];
+      const sekce = vybrana.sekce.map(s => {
+        const polozky = s.fotky.map(f => {
+          const i = fotky.push({ src: `foto/${vybrana.id}/${f}.webp`, popis: s.nadpis || vybrana.nazev }) - 1;
+          return `<li><button type="button" data-i="${i}" aria-label="Zvětšit fotku ${i + 1}">
+            <img src="foto/${vybrana.id}/nahled/${f}.webp" alt="" loading="lazy"></button></li>`;
+        }).join("");
+        return (s.nadpis ? `<h2>${sokolEsc(s.nadpis)}</h2>` : "") + `<ul class="photos">${polozky}</ul>`;
+      }).join("");
+      el.innerHTML = `<p><a href="fotogalerie.html">&larr; Všechny galerie</a></p>
+        <h1 class="page-title">${sokolEsc(vybrana.nazev)}</h1>${sekce}
+        <p><a href="fotogalerie.html">&larr; Všechny galerie</a></p>`;
+      const otevri = sokolProhlizec(fotky);
+      el.querySelectorAll("button[data-i]").forEach(b => b.addEventListener("click", () => otevri(+b.dataset.i)));
+    });
+</script>
+</body>
+</html>

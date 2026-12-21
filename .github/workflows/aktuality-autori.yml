@@ -1,0 +1,53 @@
+name: Kontrola autora aktuality
+
+# Běží v kontextu hlavního repa (pull_request_target), proto se NIKDY
+# nespouští kód z PR – čte se jen seznam souborů přes API.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/aktuality-autori.txt
+          sparse-checkout-cone-mode: false
+      - name: Kontrola autora a souborů
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          ASSOC: ${{ github.event.pull_request.author_association }}
+          ACTION: ${{ github.event.action }}
+          REPO: ${{ github.repository }}
+        run: |
+          case "$ASSOC" in
+            OWNER|MEMBER|COLLABORATOR) allowed=1 ;;
+            *) allowed=0 ;;
+          esac
+          if [ "$allowed" = 0 ] && grep -v '^\s*#' .github/aktuality-autori.txt | tr -d ' \r' | grep -qixF "$AUTHOR"; then
+            allowed=1
+          fi
+          if [ "$allowed" = 0 ]; then
+            gh pr close "$PR" -R "$REPO" -c "Díky za příspěvek! Aktuality mohou posílat jen schválení autoři. Pokud chcete psát, ozvěte se správci webu."
+            exit 0
+          fi
+
+          other=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename' \
+            | grep -vE '^sokol/(aktuality|img/aktuality)/' || true)
+          if [ -n "$other" ]; then
+            printf '⚠️ Tento PR mění i soubory mimo aktuality – před schválením je zkontroluj:\n\n```\n%s\n```\n' "$other" \
+              | gh pr comment "$PR" -R "$REPO" -F -
+          fi
+
+          if [ "$ACTION" != "synchronize" ]; then
+            gh pr comment "$PR" -R "$REPO" -b "👀 Náhled aktuality: https://tjsokolvratimov.cz/sokol/aktualita.html?pr=$PR
+
+          Schválení = **Merge pull request**. Do pár minut se aktualita objeví na webu."
+          fi

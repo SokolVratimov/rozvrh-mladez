@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Aktualita TJ Sokol Vratimov.">
+<link rel="canonical" href="https://tjsokolvratimov.cz/sokol/aktualita.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TJ Sokol Vratimov">
+<meta property="og:title" content="Aktualita – TJ Sokol Vratimov">
+<meta property="og:description" content="Aktualita TJ Sokol Vratimov.">
+<meta property="og:url" content="https://tjsokolvratimov.cz/sokol/aktualita.html">
+<meta property="og:image" content="https://tjsokolvratimov.cz/sokol/img/sokol-logo.png">
+<title>Aktualita – TJ Sokol Vratimov</title>
+<link rel="icon" type="image/png" href="img/sokol-logo.png">
+<link rel="stylesheet" href="sokol.css">
+<script src="layout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body data-stranka="aktuality">
+<!-- Vygenerováno ze společné šablony; hlavička, menu, panel a patička jsou v layout.js -->
+<div class="site">
+<script>sokolHlavicka()</script>
+<div class="site-content">
+<main class="content-area">
+<div class="notice" id="prBanner" hidden></div>
+<article class="box" id="clanek"><p class="muted">Načítám aktualitu…</p></article>
+<p class="box" style="padding:20px 40px"><a href="./">&larr; Zpět na aktuality</a></p>
+</main>
+<script>sokolPanel()</script>
+</div>
+<script>sokolPaticka()</script>
+</div>
+<script>
+  // Detail aktuality: ?id=<soubor> (schválená) nebo ?pr=<číslo PR> (náhled před schválením)
+  const REPO = "richardcizovsky/rozvrh-mladez";
+  const params = new URLSearchParams(location.search);
+  const el = document.getElementById("clanek");
+  const banner = document.getElementById("prBanner");
+
+  function zobraz(a, obrazky) {
+    const fix = src => obrazky ? obrazky(src) : src;
+    document.title = `${a.nadpis} – TJ Sokol Vratimov`;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && (a.perex || a.text)) desc.content = (a.perex || a.text).replace(/[#*_\[\]()>]/g, "").slice(0, 160);
+    const div = document.createElement("div");
+    div.innerHTML = sokolMarkdown(a.text || "");
+    if (obrazky) div.querySelectorAll("img").forEach(i => { i.src = fix(i.getAttribute("src")); });
+    el.innerHTML = `
+      <h1 class="entry-title">${sokolEsc(a.nadpis)}</h1>
+      <div class="entry-meta">${sokolMeta(a)}</div>
+      ${a.obrazek ? `<div class="featured"><img src="${sokolEsc(fix(a.obrazek))}" alt=""></div>` : ""}
+      ${a.perex ? `<p><strong>${sokolEsc(a.perex)}</strong></p>` : ""}
+      <div class="entry-content"></div>`;
+    el.querySelector(".entry-content").append(...div.childNodes);
+  }
+
+  function chyba(text) {
+    el.innerHTML = `<h1 class="entry-title">Aktualita nenalezena</h1><p>${text}</p><p><a href="./">Zpět na aktuality</a></p>`;
+  }
+
+  async function nahledPR(pr) {
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.content = "noindex, nofollow";
+    const api = `https://api.github.com/repos/${REPO}/pulls/${pr}`;
+    const info = await fetch(api).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+    const files = await fetch(`${api}/files?per_page=100`).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+    const soubor = files.find(f => f.status !== "removed" && /^sokol\/aktuality\/[a-z0-9][a-z0-9-]*\.json$/.test(f.filename));
+    if (!soubor) throw new Error();
+    const head = info.head.repo ? info.head.repo.full_name : REPO;
+    const raw = `https://raw.githubusercontent.com/${head}/${info.head.sha}/`;
+    const a = await fetch(raw + soubor.filename).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+    const stav = info.merged_at ? "už je schválená a zveřejněná" : info.state === "closed" ? "byla zamítnuta (PR je zavřený)" : "čeká na schválení";
+    banner.innerHTML = `Náhled aktuality z <a href="${info.html_url}">pull requestu #${pr}</a> – ${stav}. Tato stránka není veřejně odkazovaná.`;
+    banner.hidden = false;
+    zobraz(a, src => src && src.startsWith("/sokol/img/aktuality/") ? raw + src.slice(1) : src);
+  }
+
+  const id = params.get("id");
+  const pr = params.get("pr");
+  if (pr && /^\d+$/.test(pr)) {
+    nahledPR(pr).catch(() => chyba("Náhled se nepodařilo načíst. Pull request neexistuje nebo neobsahuje aktualitu."));
+  } else if (id && /^[a-z0-9][a-z0-9-]*$/.test(id)) {
+    fetch(`aktuality/${id}.json`, { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(a => zobraz(a))
+      .catch(() => chyba("Tato aktualita neexistuje nebo byla odstraněna."));
+  } else {
+    chyba("Chybí odkaz na konkrétní aktualitu.");
+  }
+</script>
+</body>
+</html>

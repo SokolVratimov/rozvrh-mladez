@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor aktualit – TJ Sokol Vratimov</title>
+<link rel="icon" type="image/png" href="/sokol/img/sokol-logo.png">
+</head>
+<body>
+<!-- Editor aktualit (Decap CMS). Konfigurace je v admin/config.yml. -->
+<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+  // Náhled aktuality v editoru ve stylu webu (odpovídá sokol/aktualita.html)
+  CMS.registerPreviewStyle(`
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f0f0f0; color: #222; margin: 0; padding: 20px; font-size: 17px; line-height: 1.7; }
+    article { max-width: 760px; margin: 0 auto; background: #fff; padding: 40px; }
+    h1 { font-size: 2.1em; font-weight: 400; line-height: 1.2; margin: 0 0 8px; }
+    .meta { color: #575760; font-size: .85em; margin-bottom: 20px; }
+    .perex { font-weight: 600; }
+    img { max-width: 100%; height: auto; }
+    .hero { display: block; width: 100%; margin-bottom: 20px; }
+    a { color: #e40521; overflow-wrap: anywhere; }
+    blockquote { border-left: 4px solid #e40521; margin: 0; padding: 4px 16px; color: #575760; background: #f7f8f9; }
+  `, { raw: true });
+
+  const h = window.h;
+  const AktualitaPreview = createClass({
+    render() {
+      const entry = this.props.entry;
+      const get = key => entry.getIn(["data", key]);
+      const datum = get("datum");
+      const obrazek = get("obrazek");
+      const meta = [
+        datum ? new Date(datum).toLocaleDateString("cs-CZ") : "",
+        get("autor") || ""
+      ].filter(Boolean).join(" · ");
+      return h("article", {},
+        obrazek ? h("img", { className: "hero", src: this.props.getAsset(obrazek).toString(), alt: "" }) : null,
+        h("h1", {}, get("nadpis") || "Nadpis aktuality"),
+        h("div", { className: "meta" }, meta),
+        h("p", { className: "perex" }, get("perex") || ""),
+        this.props.widgetFor("text")
+      );
+    }
+  });
+  CMS.registerPreviewTemplate("aktuality", AktualitaPreview);
+</script>
+</body>
+</html>

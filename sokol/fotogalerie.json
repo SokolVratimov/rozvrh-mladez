@@ -1,0 +1,335 @@
+{
+  "galerie": [
+    {
+      "id": "areal-sokolovny",
+      "nazev": "Areál sokolovny",
+      "sekce": [
+        {
+          "nadpis": "",
+          "fotky": [
+            "032",
+            "031",
+            "029",
+            "20190906_113520",
+            "20190906_113312",
+            "20190906_113235"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cviceni-rodicu-s-detmi",
+      "nazev": "Cvičení rodičů s dětmi",
+      "sekce": [
+        {
+          "nadpis": "",
+          "fotky": [
+            "dsc00120",
+            "dsc00119",
+            "dsc00007",
+            "obraz001",
+            "dsc00123",
+            "dsc00122"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2013",
+      "nazev": "Fotogalerie 2013",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: vzhůru do oblak",
+          "fotky": [
+            "dsc_0243",
+            "dsc_0182",
+            "dsc_0279",
+            "dsc_0254",
+            "dsc_0208",
+            "dsc_0158",
+            "dsc_0292",
+            "dsc_0330",
+            "dsc_0341",
+            "dsc_0409"
+          ]
+        },
+        {
+          "nadpis": "Minišibřinky",
+          "fotky": [
+            "dsc04321",
+            "dsc04307",
+            "dsc04361",
+            "dsc04371",
+            "dsc04358"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2012",
+      "nazev": "Fotogalerie 2012",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: retro",
+          "fotky": [
+            "dsc_0790",
+            "img_0482",
+            "dsc_0774",
+            "img_0489",
+            "img_5622",
+            "dsc_0803"
+          ]
+        },
+        {
+          "nadpis": "Rodiče a děti na sletu",
+          "fotky": [
+            "p6090025",
+            "p6090017",
+            "p6090019",
+            "p6020008"
+          ]
+        },
+        {
+          "nadpis": "Vánoční zumba párty",
+          "fotky": [
+            "dsc03917",
+            "dsc03918",
+            "dsc03927",
+            "dsc03939"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2011",
+      "nazev": "Fotogalerie 2011",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: v zoo aneb bez opičky neodejdeme",
+          "fotky": [
+            "img_4520",
+            "img_4662",
+            "img_4649",
+            "img_4556",
+            "img_4533",
+            "img_4657",
+            "p1010944",
+            "img_4663"
+          ]
+        },
+        {
+          "nadpis": "Odbíjená",
+          "fotky": [
+            "dsc00199",
+            "dsc00196",
+            "dsc00200"
+          ]
+        },
+        {
+          "nadpis": "Vánoční zumba party",
+          "fotky": [
+            "dsc02739",
+            "dsc02722",
+            "dsc02732",
+            "dsc02735"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2010",
+      "nazev": "Fotogalerie 2010",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: postavičky z večerníčků",
+          "fotky": [
+            "img_4375",
+            "img_4295",
+            "img_4391",
+            "img_4414"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2009",
+      "nazev": "Fotogalerie 2009",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: námořnický bál",
+          "fotky": [
+            "img_8355",
+            "img_8320",
+            "img_8304",
+            "img_8376"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2008",
+      "nazev": "Fotogalerie 2008",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: 100 let založení Sokola",
+          "fotky": [
+            "sibrinky_007",
+            "sibrinky_019",
+            "nejuzasnejsi_kocky",
+            "sibrinky_018"
+          ]
+        },
+        {
+          "nadpis": "Minišibřinky",
+          "fotky": [
+            "opatrne",
+            "31",
+            "kuk",
+            "2573"
+          ]
+        },
+        {
+          "nadpis": "Stavění májky",
+          "fotky": [
+            "p5010307",
+            "p5010232",
+            "p5010233"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2007",
+      "nazev": "Fotogalerie 2007",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: V.I.P.",
+          "fotky": [
+            "img_9774",
+            "slivovici",
+            "sum_svistu",
+            "img_9823_kiss"
+          ]
+        },
+        {
+          "nadpis": "Minišibřinky",
+          "fotky": [
+            "s-maminkou",
+            "img_9893",
+            "prehlidka",
+            "img_9889",
+            "img_9881"
+          ]
+        },
+        {
+          "nadpis": "Turnaj žákyň",
+          "fotky": [
+            "img_2013",
+            "img_2008",
+            "img_2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2006",
+      "nazev": "Fotogalerie 2006",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: ať žijí duchové",
+          "fotky": [
+            "img_2528",
+            "img_2561",
+            "img_2549",
+            "img_2586"
+          ]
+        },
+        {
+          "nadpis": "Různé další fotky",
+          "fotky": [
+            "feda-zpiva-vratimovu",
+            "karaoke",
+            "novy-clen-sokola-katka-od-colku"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2005",
+      "nazev": "Fotogalerie 2005",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: ten dělá to a ten zas tohle",
+          "fotky": [
+            "img_2983",
+            "img_2948",
+            "img_3004",
+            "img_2994"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2004",
+      "nazev": "Fotogalerie 2004",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: nemocnice na kraji Vratimova",
+          "fotky": [
+            "25",
+            "06",
+            "44",
+            "64",
+            "52"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2003",
+      "nazev": "Fotogalerie 2003",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: tenkrát na západě",
+          "fotky": [
+            "03",
+            "02",
+            "2003",
+            "05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2002",
+      "nazev": "Fotogalerie 2002",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: ve zdravém těle zdravý duch",
+          "fotky": [
+            "01",
+            "2002",
+            "03",
+            "02",
+            "05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotogalerie-2001",
+      "nazev": "Fotogalerie 2001",
+      "sekce": [
+        {
+          "nadpis": "Šibřinky: návrat do dětských let",
+          "fotky": [
+            "sejmout0005",
+            "2001",
+            "sejmout0007a",
+            "sejmout0006"
+          ]
+        }
+      ]
+    }
+  ]
+}

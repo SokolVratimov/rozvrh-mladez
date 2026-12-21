@@ -6,40 +6,69 @@ Stránka se rozvrhem tréninků a zápasy z eZapis.
 
 ```
 rozvrh-mladez/
-├── index.html              # Hlavní stránka
-├── fotogalerie.html        # Fotogalerie (samostatná stránka, fotky se nestahují s rozpisem)
+├── index.html              # Rozcestník: dvě tlačítka Sokol a Volejbal
+├── volejbal.html           # Volejbal: rozvrh tréninků a zápasy z eZapis
+├── fotogalerie.html        # Fotogalerie volejbalu (samostatná stránka, fotky se nestahují s rozpisem)
 ├── tym.html                # Detail týmu aktuální sezóny (team.json)
-├── historie.html           # Historie minulých sezón: sezóna → týmy
+├── historie.html           # Historie minulých sezón volejbalu: sezóna → týmy
 ├── historie-tym.html       # Detail týmu z minulé sezóny (?sezona=RRRRRR&id=…, data z historyRRRRRR.json)
 ├── history202526.json      # Data týmů minulých sezón 2025/26 až 2022/23 (generuje fetch_history.py)
 ├── …                       # history202425.json, history202324.json, history202223.json
-├── foto/                   # Fotky ve WebP (1920 px), náhledy v foto/nahled/ (720 px)
-├── logo.png                # Logo klubu
+├── foto/                   # Fotky volejbalu ve WebP (1920 px), náhledy v foto/nahled/ (720 px)
+├── logo.png                # Logo volejbalu
 ├── current.json            # Zápasy z eZapis (generuje se automaticky)
+├── sokol/                  # Web TJ Sokol Vratimov (převzatý ze sokolvratimov.cz)
+│   ├── sokol.css, layout.js   # Společný vzhled, hlavička, menu, boční panel, patička, prohlížeč fotek
+│   ├── index.html          # Aktuality (seznam, ?strana=N)
+│   ├── aktualita.html      # Detail aktuality (?id=…) a náhled z pull requestu (?pr=…)
+│   ├── aktuality/          # Aktuality jako JSON (píše je editor v admin/)
+│   ├── aktuality.json      # Seznam aktualit (generuje build_aktuality.py)
+│   ├── zpravy-z-valne-hromady.html, pronajem-sportovist.html, o-nas.html,
+│   ├── kontakt.html, rozpis-hodin.html, historie.html   # Statické stránky
+│   ├── fotogalerie.html    # Galerie (?g=…), data ve fotogalerie.json, fotky v foto/<galerie>/
+│   ├── img/                # Obrázky webu, img/aktuality/ = obrázky k aktualitám (nahrává editor)
+│   └── soubory/            # PDF ke stažení
+├── admin/                  # Editor aktualit Decap CMS (index.html + config.yml)
+├── oauth/worker.js         # OAuth proxy pro přihlášení do editoru (Cloudflare Worker)
 ├── sitemap.xml             # Mapa webu pro SEO
 ├── robots.txt              # Pravidla pro roboty
 ├── _config.yml             # GitHub Pages config
 ├── CNAME                   # Vlastní doména pro GitHub Pages
 ├── .github/
 │   ├── copilot-instructions.md  # Instrukce pro Copilota
+│   ├── aktuality-autori.txt     # Povolení autoři aktualit (GitHub jména)
 │   └── workflows/
 │       ├── current.yml     # GitHub Actions – aktualizace current.json každých 5 minut
+│       ├── aktuality.yml   # GitHub Actions – sestavení sokol/aktuality.json po změně aktualit
+│       ├── aktuality-autori.yml  # GitHub Actions – kontrola autora PR s aktualitou + odkaz na náhled
 │       └── history.yml     # GitHub Actions – ruční stažení historie týmů (history*.json)
 └── scripts/
     ├── fetch_current.py    # Script na stažení zápasů z eZapis
+    ├── build_aktuality.py  # Sestavení sokol/aktuality.json z sokol/aktuality/*.json
     ├── fetch_team.py       # Stažení dat týmů aktuální sezóny do team.json
     └── fetch_history.py    # Stažení dat týmů minulých sezón do history*.json
 ```
 
+## Rozcestník a web Sokola
+
+`index.html` je rozcestník se dvěma tlačítky: **Sokol** (`sokol/`) a **Volejbal** (`volejbal.html`).
+
+`sokol/` obsahuje web TJ Sokol Vratimov převzatý z původního WordPressu sokolvratimov.cz (texty, fotky,
+galerie a příspěvky jsou stažené lokálně). Příspěvky se jmenují **Aktuality**, stránka Volejbal se
+jmenuje **Pronájem sportovišť**. Stránky jsou obyčejné statické HTML – texty uprav přímo v souboru.
+Hlavičku, menu, boční panel a patičku vkládá `sokol/layout.js` (`sokolHlavicka()`, `sokolPanel()`,
+`sokolPaticka()`), aktivní položku menu určuje `<body data-stranka="…">`. Novou položku menu přidej
+do pole v `layout.js`.
+
 ## Lokální náhled stránky
 
-`index.html` načítá `current.json` přes `fetch`, což nefunguje z `file://`. Spusť lokální server:
+`volejbal.html` načítá `current.json` přes `fetch`, což nefunguje z `file://`. Spusť lokální server:
 
 ```bash
 python3 -m http.server
 ```
 
-a otevři `http://localhost:8000`.
+a otevři `http://localhost:8000` (rozcestník), `http://localhost:8000/volejbal.html` nebo `http://localhost:8000/sokol/`.
 
 Pokud hlásí `OSError: [Errno 48] Address already in use`, server už běží (zjistíš přes `lsof -nP -iTCP:8000 -sTCP:LISTEN`). Buď použij běžící server, ukonči ho (`kill <PID>`), nebo spusť jiný port: `python3 -m http.server 8001`.
 
@@ -143,7 +172,7 @@ Script je spouštěn automaticky prostřednictvím GitHub Actions každých 5 mi
 
 ## Zobrazení na webu
 
-Stránka `index.html`:
+Stránka `volejbal.html`:
 - Zobrazuje statický rozvrh tréninků
 - Zobrazuje sekci **"Aktuální a budoucí zápasy"** (8 dní dopředu) - plánované zápasy od dnešího dne
   - Dnešní zápasy zobrazují řádek s výsledky a sety
@@ -157,7 +186,7 @@ Stránka `index.html`:
 
 ### Mobilní zobrazení
 
-`index.html` i `tym.html` mají na malých displejích menší písmo:
+`volejbal.html` i `tym.html` mají na malých displejích menší písmo:
 - do šířky 768 px je základní velikost písma `14px`, do 420 px `13px` (na desktopu výchozích 16 px)
 - většina velikostí je v `em`, takže se nadpisy, tabulky i štítky zmenší úměrně
 - na mobilu jsou také menší odsazení v tabulkách, tlačítkách a záhlavích panelů
@@ -204,7 +233,7 @@ API_USERNAME=... API_PASSWORD=... python3 scripts/fetch_history.py 2024/25    # 
 ```
 
 Zobrazení:
-- `index.html` má blok **Historie** s odkazem na `historie.html`
+- `volejbal.html` má blok **Historie** s odkazem na `historie.html`
 - `historie.html` seskupí týmy podle sezóny (všechny sezóny jsou ve výchozím stavu zabalené) a pak podle týmu; tým se popisuje kategorií soutěže (např. `U14Z`, při více týmech stejné kategorie `U14Z-A`, `U14Z-B`)
 - klik na tým otevře samostatnou stránku `historie-tym.html?sezona=202425&id=…` (soupiska, tabulky, všechny zápasy skupiny se zvýrazněním Vratimova); načte `historyRRRRRR.json`, odkaz Zpět vede na historii a data se automaticky neobnovují. `tym.html` pro aktuální sezónu se nemění
 - při přidání sezóny uprav pole `SEASONS` v `historie.html` a `FIRST_YEAR`/`LAST_YEAR` v `scripts/fetch_history.py`
@@ -212,7 +241,7 @@ Zobrazení:
 
 ## Fotogalerie
 
-`fotogalerie.html` je samostatná stránka (odkaz z `index.html`), takže se fotky nestahují při každém načtení rozpisu.
+`fotogalerie.html` je samostatná stránka (odkaz z `volejbal.html`), takže se fotky nestahují při každém načtení rozpisu.
 Mřížka načítá jen malé náhledy (`loading="lazy"`), plná fotka se stáhne až po kliknutí.
 
 Přidání fotky (ImageMagick, odstraní EXIF/GPS metadata):
@@ -223,3 +252,59 @@ magick FOTKA.jpg -auto-orient -strip -resize '720x720>' -quality 70 foto/nahled/
 ```
 
 Pak přidej položku `{ file: "nazev", title: "Popisek" }` do pole `PHOTOS` ve `fotogalerie.html`.
+
+## Aktuality
+
+Aktuality Sokola píšou autoři v editoru [Decap CMS](https://decapcms.org/) na `https://tjsokolvratimov.cz/admin/`.
+Používá se *open authoring*: autor nepotřebuje práva do repa, editor mu udělá fork a aktualitu pošle
+jako pull request. Na web se aktualita dostane jen po mergi PR správcem.
+
+- aktualita = `sokol/aktuality/RRRR-MM-DD-nazev.json` (pole `nadpis`, `datum`, `autor`, `perex`, `obrazek`, `text` v Markdownu),
+  obrázky v `sokol/img/aktuality/`; bez perexu se v seznamu zobrazí celý text
+- po pushi do `main` workflow `aktuality.yml` spustí `scripts/build_aktuality.py` a commitne `sokol/aktuality.json`
+- workflow `aktuality-autori.yml` zavře PR s aktualitou od autora, který není v `.github/aktuality-autori.txt`
+  (správce a collaborators jsou povoleni vždy), a povoleným autorům přidá komentář s odkazem na náhled
+- náhled nepublikované aktuality: `sokol/aktualita.html?pr=ČÍSLO_PR` (načítá soubory z forku autora přes GitHub API)
+- úprava publikované aktuality vytvoří nový PR, takže znovu prochází schválením
+
+### Jednorázové nastavení přihlášení
+
+1. GitHub → Settings → Developer settings → OAuth Apps → **New OAuth App**:
+   Homepage `https://tjsokolvratimov.cz`, Authorization callback URL `https://<worker>.workers.dev/callback`.
+   Poznamenej si Client ID a vygeneruj Client secret.
+2. Cloudflare → Workers & Pages → **Create Worker**, vlož obsah `oauth/worker.js` a nasaď.
+   V Settings → Variables nastav `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (typ Secret)
+   a `ALLOWED_ORIGINS` = `https://tjsokolvratimov.cz` (pro test i `http://localhost:8000`).
+3. V `admin/config.yml` nastav `base_url` na adresu Workeru.
+
+### Přidání autora
+
+Autor si založí účet na github.com a pošle své uživatelské jméno, které přidáš na samostatný řádek
+do `.github/aktuality-autori.txt`.
+
+### Jak autor napíše aktualitu
+
+1. Otevře `https://tjsokolvratimov.cz/admin/` a přihlásí se přes GitHub.
+2. Při prvním přihlášení potvrdí vytvoření forku.
+3. Klikne na **＋ Aktualita**, vyplní ho a uloží.
+4. V záložce **Schvalování** přesune aktualitu ze sloupce **Koncept** do sloupce ke kontrole (**V revizi**) – tím odešle pull request.
+
+Fotky z mobilu mohou obsahovat polohu (GPS v EXIF). Autoři by ji měli mít u fotoaparátu vypnutou,
+nahrané soubory zůstanou v historii repa.
+
+### Schválení
+
+Přijde notifikace o novém PR s komentářem s odkazem na náhled. Schválení = **Merge pull request**
+(i v mobilní aplikaci GitHub), zamítnutí = **Close**. Smazat publikovanou aktualitu můžeš v editoru
+(jako správce) nebo smazáním souboru v `sokol/aktuality/`.
+
+### Lokální test editoru
+
+```bash
+python3 -m http.server          # web na http://localhost:8000
+npx decap-server                # lokální backend editoru (port 8081)
+```
+
+Pak otevři `http://localhost:8000/admin/` a klikni na **Přihlásit**. Lokální backend zapisuje rovnou do
+pracovního adresáře (bez schvalování a bez commitů). Seznam aktualit přegeneruješ
+`python3 scripts/build_aktuality.py`.

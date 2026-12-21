@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Aktuality TJ Sokol Vratimov – oznámení, akce a fotky z akcí sokolovny ve Vratimově.">
+<link rel="canonical" href="https://tjsokolvratimov.cz/sokol/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TJ Sokol Vratimov">
+<meta property="og:title" content="Aktuality – TJ Sokol Vratimov">
+<meta property="og:description" content="Aktuality TJ Sokol Vratimov – oznámení, akce a fotky z akcí sokolovny ve Vratimově.">
+<meta property="og:url" content="https://tjsokolvratimov.cz/sokol/">
+<meta property="og:image" content="https://tjsokolvratimov.cz/sokol/img/sokol-logo.png">
+<title>Aktuality – TJ Sokol Vratimov</title>
+<link rel="icon" type="image/png" href="img/sokol-logo.png">
+<link rel="stylesheet" href="sokol.css">
+<script src="layout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body data-stranka="aktuality">
+<!-- Vygenerováno ze společné šablony; hlavička, menu, panel a patička jsou v layout.js -->
+<div class="site">
+<script>sokolHlavicka()</script>
+<div class="site-content">
+<main class="content-area">
+<h1 class="sr-only">Aktuality TJ Sokol Vratimov</h1>
+<div id="aktuality"><div class="box"><p class="muted">Načítám aktuality…</p></div></div>
+<nav class="paging box" id="paging" aria-label="Stránkování" hidden></nav>
+<noscript><div class="box"><p>Pro zobrazení aktualit je potřeba zapnout JavaScript.</p></div></noscript>
+</main>
+<script>sokolPanel()</script>
+</div>
+<script>sokolPaticka()</script>
+</div>
+<script>
+  // Seznam aktualit ze sokol/aktuality.json (generuje scripts/build_aktuality.py)
+  const NA_STRANKU = 10;
+  const box = document.getElementById("aktuality");
+  const paging = document.getElementById("paging");
+  const strana = Math.max(1, parseInt(new URLSearchParams(location.search).get("strana"), 10) || 1);
+
+  fetch("aktuality.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(({ aktuality }) => {
+      const pocet = Math.max(1, Math.ceil(aktuality.length / NA_STRANKU));
+      const s = Math.min(strana, pocet);
+      const vyber = aktuality.slice((s - 1) * NA_STRANKU, s * NA_STRANKU);
+      if (!vyber.length) {
+        box.innerHTML = '<div class="box"><p>Zatím tu nejsou žádné aktuality.</p></div>';
+        return;
+      }
+      box.innerHTML = vyber.map(a => {
+        const url = `aktualita.html?id=${encodeURIComponent(a.id)}`;
+        const obsah = a.perex
+          ? `<p>${sokolEsc(a.perex)}</p><p class="read-more"><a href="${url}">Číst dál&hellip;</a></p>`
+          : sokolMarkdown(a.text);
+        return `<article class="box">
+          <h2 class="entry-title"><a href="${url}">${sokolEsc(a.nadpis)}</a></h2>
+          <div class="entry-meta">${sokolMeta(a)}</div>
+          ${a.obrazek ? `<a class="featured" href="${url}"><img src="${sokolEsc(a.obrazek)}" alt="" loading="lazy"></a>` : ""}
+          <div class="entry-content">${obsah}</div>
+        </article>`;
+      }).join("");
+      if (pocet > 1) {
+        const odkaz = n => n === s
+          ? `<span aria-current="page">${n}</span>`
+          : `<a href="${n === 1 ? "./" : `?strana=${n}`}">${n}</a>`;
+        let html = s > 1 ? `<a href="${s === 2 ? "./" : `?strana=${s - 1}`}">&larr; Novější</a>` : "";
+        for (let n = 1; n <= pocet; n++) html += odkaz(n);
+        if (s < pocet) html += `<a href="?strana=${s + 1}">Starší &rarr;</a>`;
+        paging.innerHTML = html;
+        paging.hidden = false;
+      }
+    })
+    .catch(() => {
+      box.innerHTML = '<div class="box"><p>Aktuality se nepodařilo načíst. Zkuste stránku obnovit.</p></div>';
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TJ Sokol Vratimov - Volejbalový tým. Aktuální časy a místa tréninků pro všechny věkové kategorie.">
+<meta name="keywords" content="Sokol, Vratimov, volejbal, trénink, rozvrh">
+<meta name="robots" content="index, follow">
+<meta name="language" content="Czech">
+<meta name="author" content="TJ Sokol Vratimov">
+<meta property="og:title" content="TJ Sokol Vratimov - Volejbalový tým">
+<meta property="og:description" content="TJ Sokol Vratimov - Volejbalový tým. Aktuální časy a místa tréninků pro všechny věkové kategorie.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tjsokolvratimov.cz/volejbal.html">
+<meta property="og:image" content="https://tjsokolvratimov.cz/logo.png">
+<link rel="canonical" href="https://tjsokolvratimov.cz/volejbal.html">
+<title>TJ Sokol Vratimov - Volejbalový tým</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: #f4f7f6; 
+    color: #333; 
+    margin: 40px; 
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 950px;
+    /* Patička dole: kontejner aspoň na výšku okna (minus okraje body 2 × 40 px) */
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px);
+    min-height: calc(100dvh - 80px);
+  }
+  /* Volné místo se vloží před patičku (její margin-top 50 px zůstává jako minimum) */
+  .container > footer { flex-shrink: 0; }
+  .container > :nth-last-child(2) { margin-bottom: auto; }
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .header-logo {
+    justify-self: start;
+    width: 64px;
+    height: 64px;
+  }
+  .header-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .header-social {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-social .fb-icon {
+    margin-left: 0;
+    font-size: 2.8em;
+    line-height: 1;
+  }
+  .header-social .ig-icon { color: #c13584; }
+  .header-social .ig-icon:hover { color: #e1306c; }
+  .header-content {
+    text-align: center;
+  }
+  h1 {
+    color: #2c3e50;
+    margin: 0;
+    text-align: center;
+    font-size: 1.8em;
+    line-height: 1.2;
+  }
+  h2 {
+    color: #555;
+    margin: 4px 0 0;
+    text-align: center;
+    font-size: 1em;
+    font-weight: 500;
+  }
+  table {
+    width: 100%; 
+    border-collapse: collapse; 
+    background-color: #fff; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+    border-radius: 8px; 
+    overflow: hidden; 
+  }
+  th, td { 
+    padding: 16px 20px; 
+    text-align: left; 
+    border-bottom: 1px solid #e0e0e0; 
+    vertical-align: middle;
+  }
+  th { 
+    background-color: #2c3e50; 
+    color: #ffffff; 
+    text-transform: uppercase; 
+    font-size: 0.9em; 
+    letter-spacing: 0.05em; 
+    border-bottom: none;
+  }
+  tr:last-child td { 
+    border-bottom: none; 
+  }
+
+  :root {
+    --prep-color: #fbf5d6;
+    --u14a-color: #fbe5e5;
+    --u14b-color: #f9eedd;
+    --u16-color: #e2f4fb;
+    --u18-color: #e9fcf1;
+    --u20-color: #d2ceec;
+    --zeny-color: #dad8d8;
+  }
+  
+  tbody tr.group-prep td { background-color: var(--prep-color); } 
+  tbody tr.group-u14a td { background-color: var(--u14a-color); } 
+  tbody tr.group-u14b td { background-color: var(--u14b-color); } 
+  tbody tr.group-u16 td { background-color: var(--u16-color); } 
+  tbody tr.group-u18 td { background-color: var(--u18-color); } 
+  tbody tr.group-u20 td { background-color: var(--u20-color); } 
+  tbody tr.group-zeny td { background-color: var(--zeny-color); }
+
+  
+  
+  tr.group-border-top td {
+    border-top: 3px solid #cbd5e1;
+  }
+  
+  tbody tr.team-header td {
+    font-weight: 600;
+    font-size: 1.05em;
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+  tbody tr.team-links td {
+    font-size: 0.85em;
+    color: #555;
+    padding-top: 4px;
+  }
+  tbody tr.team-links a { margin-right: 14px; }
+  /* Odkazy Program a Výsledky / Tabulka / Turnaje jsou skryté (přesunuto na tym.html) */
+  tbody tr.team-links { display: none; }
+  /* Karta týmu přes celou šířku: název, trenéři a šipka na stránku týmu */
+  tbody tr.group-prep { --accent: #c9a227; }
+  tbody tr.group-u14a { --accent: #d9534f; }
+  tbody tr.group-u14b { --accent: #e08e2b; }
+  tbody tr.group-u16  { --accent: #2a9fd6; }
+  tbody tr.group-u18  { --accent: #27ae60; }
+  tbody tr.group-u20  { --accent: #6c5ce7; }
+  tbody tr.group-zeny { --accent: #555; }
+  tbody tr.team-header td { padding: 8px 12px 4px; }
+  .team-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "name trainers arrow";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 12px;
+    line-height: 1.25;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    color: #2c3e50;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .team-name { grid-area: name; font-size: 1.2em; font-weight: 700; letter-spacing: 0.02em; }
+  .team-trainers { grid-area: trainers; min-width: 0; font-size: 0.85em; font-weight: 400; color: #555; }
+  /* Klikací karta: obrysové kolečko se šipkou v barvě textu, ruka, zvednutí po najetí */
+  .team-arrow {
+    grid-area: arrow;
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-weight: 700;
+    transition: transform .15s;
+  }
+  a.team-card { cursor: pointer; }
+  a.team-card:hover, a.team-card:focus-visible {
+    background: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+  a.team-card:hover .team-arrow, a.team-card:focus-visible .team-arrow { transform: translateX(3px); }
+  /* Neklikací karta (tým bez vlastní stránky): plochá, bez stínu a bez šipky */
+  .team-card-static { cursor: default; background: transparent; box-shadow: none; border-color: transparent; }
+  /* Řádky tréninků: den jako text (žádná bublina – nesmí vypadat jako tlačítko), čas tučně */
+  #schedule tbody tr:not(.team-header):not(.team-links) td { padding-top: 5px; padding-bottom: 5px; line-height: 1.3; }
+  .day { font-weight: 600; color: #2c3e50; }
+  .day-short { display: none; }
+  #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(2) { font-weight: 600; font-variant-numeric: tabular-nums; color: #2c3e50; }
+  .time-note { font-size: 0.78em; font-weight: 400; color: #666; margin-left: 4px; }
+  .time-note::before { content: "("; }
+  .time-note::after { content: ")"; }
+  tbody tr.team-links:has(+ tr.team-links) td { border-bottom: none; padding-bottom: 0; }
+  .trainer {
+    display: block;
+    font-size: 0.85em;
+    color: #555;
+    margin-top: 6px;
+    font-weight: normal;
+  }
+  strong {
+    color: #e74c3c;
+  }
+  /* Společný trénink – jen informace, proto žádná bublina (nesmí vypadat jako tlačítko) */
+  .combined {
+    color: #6b7280;
+    font-size: 0.85em;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(1) { width: 110px; }
+  #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(2) { width: 190px; }
+
+  @media (max-width: 768px) {
+    body { margin: 10px 0; display: block; }
+    .container { padding: 0 2px; box-sizing: border-box; min-height: calc(100vh - 20px); min-height: calc(100dvh - 20px); }
+    th, td { padding: 10px; }
+    .header { gap: 6px; margin-bottom: 12px; }
+    .header-logo { width: 44px; height: 44px; }
+    h1 { font-size: 1.2em; }
+    h2 { font-size: 0.85em; margin-top: 2px; }
+    .header-social { gap: 12px; }
+    .header-social .fb-icon { font-size: 3em; }
+  }
+
+  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 0; }
+  .footer-links a { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .footer-links img { width: 20px; height: 20px; border-radius: 4px; background: #fff; object-fit: contain; }
+  .footer-links i { font-size: 20px; width: 20px; text-align: center; }
+  @media (max-width: 420px) { .footer-links { gap: 8px 12px; } }
+  /* FB a Instagram se v patičce skryjí, když by odkazy zabraly víc než 2 řádky (jsou i v hlavičce) */
+  footer.no-social .footer-social { display: none; }
+  footer {
+    margin-top: 50px;
+    padding: 12px 16px;
+    background-color: rgba(44, 62, 80, 0.5);
+    color: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9em;
+  }
+
+  footer a {
+    color: #ecf0f1;
+    text-decoration: none;
+    margin: 0 10px;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+    color: #3498db;
+  }
+
+   footer p {
+     margin: 0;
+     line-height: 1.6;
+   }
+
+   .fb-icon {
+     margin-left: 15px;
+     color: #3b5998;
+     font-size: 1.2em;
+     text-decoration: none;
+     transition: transform 0.2s, color 0.2s;
+   }
+
+   .fb-icon:hover {
+     transform: scale(1.2);
+     color: #1877f2;
+   }
+
+   .section-title {
+     color: #2c3e50;
+     text-align: center;
+     margin: 40px 0 4px;
+     font-size: 1.4em;
+   }
+   .section-subtitle {
+     text-align: center;
+     color: #777;
+     font-size: 0.9em;
+     margin-bottom: 15px;
+   }
+   .today-table tbody tr.today-row { cursor: pointer; }
+   .today-table tbody tr.today-row.hover td,
+   .today-table tbody tr.today-row.hover th { background-color: #e8f4f8; }
+   .today-info { text-align: center; color: #666; }
+   .today-table tbody th {
+     width: 90px;
+     background-color: #f4f7f6;
+     color: #555;
+     text-transform: none;
+     font-size: 0.85em;
+     letter-spacing: 0;
+     font-weight: 600;
+     border-bottom: 1px solid #e0e0e0;
+   }
+   .today-table tbody tr.match-first th,
+   .today-table tbody tr.match-first td { border-top: 4px solid #2c3e50; }
+   .today-table tbody tr:first-child th,
+   .today-table tbody tr:first-child td { border-top: none; }
+   .match-teams { font-weight: 600; }
+   .match-when { color: #555; }
+   /* Řádek s časem a halou: menší, kompaktní a bez oddělovače od řádku se soupeři */
+   .today-table tbody tr.has-when th,
+   .today-table tbody tr.has-when td { border-bottom: none; padding-bottom: 2px; }
+   .today-table tbody tr.when-row th,
+   .today-table tbody tr.when-row td {
+     padding-top: 0;
+     padding-bottom: 6px;
+     font-size: 0.78em;
+     font-weight: 400;
+     color: #777;
+   }
+   .today-table tbody tr.when-row th { text-align: left; }
+   .match-score { font-weight: 700; font-size: 1.1em; margin-right: 6px; }
+   .match-sets { color: #555; margin-right: 6px; }
+   .status-badge {
+     display: inline-block;
+     padding: 2px 8px;
+     border-radius: 4px;
+     font-size: 0.8em;
+     font-weight: 600;
+     margin-top: 4px;
+   }
+   .status-play { background-color: #d4edda; color: #155724; }
+   .status-pause { background-color: #fff3cd; color: #856404; }
+   .date-header {
+     background-color: #34495e !important;
+     border-top: 8px solid #2c3e50 !important;
+   }
+   .date-header th {
+     background-color: #34495e;
+     font-size: 1em;
+     text-transform: capitalize;
+     letter-spacing: 0;
+     padding: 12px 20px;
+   }
+   .date-nav-btn {
+     background-color: #2c3e50;
+     color: #ffffff;
+     border: none;
+     padding: 8px 16px;
+     margin: 0 10px;
+     border-radius: 4px;
+     cursor: pointer;
+     font-size: 0.95em;
+     font-weight: 600;
+     transition: background-color 0.2s;
+   }
+   .date-nav-btn:hover {
+     background-color: #34495e;
+   }
+   .date-nav-btn:disabled {
+     background-color: #bdc3c7;
+     cursor: not-allowed;
+     opacity: 0.6;
+   }
+   .ptr-indicator {
+     position: fixed;
+     top: 0;
+     left: 50%;
+     transform: translate(-50%, -60px);
+     background: #2c3e50;
+     color: #fff;
+     font-size: 0.85em;
+     padding: 8px 16px;
+     border-radius: 0 0 16px 16px;
+     z-index: 1000;
+     pointer-events: none;
+     transition: transform 0.2s;
+   }
+   .ptr-indicator.visible { transform: translate(-50%, 0); }
+   .date-display {
+     font-size: 1.1em;
+     font-weight: 600;
+     color: #2c3e50;
+     min-width: 250px;
+     display: inline-block;
+      text-align: center;
+   }
+   /* Odkaz zpět na rozcestník (stejný styl jako na podstránkách) */
+   .back {
+     display: inline-block; color: #1a5fb4; text-decoration: none; padding: 2px 12px;
+     border: 1px solid #1a5fb4; border-radius: 999px; background: #eef4fc; margin-bottom: 16px;
+     transition: background .15s, color .15s;
+   }
+   .back:hover, .back:focus-visible { background: #1a5fb4; color: #fff; }
+   /* Partneři: sbalitelný panel nad rozvrhem */
+   .partners { margin-bottom: 16px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden; }
+   .partners:not([open]) { background: rgba(255,255,255,0.5); transition: background 0.3s; }
+   .partners summary, .partners .page-link { line-height: 1.4; }
+   .partners summary {
+     cursor: pointer; list-style: none; padding: 12px 20px;
+     display: flex; align-items: center; justify-content: center; gap: 10px;
+     color: #2c3e50; font-weight: 600; text-transform: uppercase;
+     font-size: 0.9em; letter-spacing: 0.05em; user-select: none;
+   }
+   .partners summary::-webkit-details-marker { display: none; }
+   .partners summary::after { content: '▾'; transition: transform 0.2s; }
+   .partners[open] summary::after { transform: rotate(180deg); }
+   .partners summary:hover { background-color: #f4f7f6; }
+   /* Panel s odkazem na jinou stránku (např. Fotogalerie) – vypadá jako zabalený blok */
+   div.partners { background: rgba(255,255,255,0.5); }
+   .partners .page-link {
+     display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px;
+     color: #2c3e50; font-weight: 600; text-transform: uppercase; text-decoration: none;
+     font-size: 0.9em; letter-spacing: 0.05em;
+   }
+   .partners .page-link::after { content: '→'; transition: transform 0.2s; }
+   .partners .page-link:hover { background-color: #f4f7f6; }
+   .partners .page-link:hover::after { transform: translateX(3px); }
+   .partners .page-link small { font-weight: 400; text-transform: none; letter-spacing: 0; color: #777; font-size: 0.9em; }
+   .partners summary small { font-weight: 400; text-transform: none; letter-spacing: 0; color: #777; font-size: 0.9em; }
+   .partners summary small.ez { font-size: 0.55em; letter-spacing: 0; opacity: 0.8; margin-left: -4px; }
+   .partners > table { box-shadow: none; border-radius: 0; border-top: 1px solid #e0e0e0; }
+   .partners-list {
+     display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+     padding: 14px 20px 20px; border-top: 1px solid #e0e0e0;
+   }
+   .partner {
+     display: flex; align-items: center; justify-content: center;
+     width: 180px; height: 90px; padding: 12px; box-sizing: border-box;
+     border: 1px solid #e0e0e0; border-radius: 8px; background: #fff;
+     transition: transform 0.2s, box-shadow 0.2s;
+   }
+   .partner:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+   .partner.partner-dark { background: #292826; border-color: #292826; }
+   .partner.partner-fcc { background: #285a9a; border-color: #285a9a; }
+   .partner img { width: 100%; height: 100%; object-fit: contain; }
+   .partner:has(.partner-caption) { flex-direction: column; gap: 4px; padding: 8px 12px; }
+   .partner:has(.partner-caption) img { flex: 1; min-height: 0; }
+   .partner-caption { color: #2c3e50; font-weight: 700; font-size: 0.85em; letter-spacing: 0.15em; line-height: 1; }
+   @media (max-width: 768px) { .partner { width: calc(50% - 7px); } }
+   /* O nás */
+    .club-photo { margin: 0; padding: 16px 20px 0; border-top: 1px solid #e0e0e0; }
+    .club-photo img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 365; object-fit: cover; border-radius: 8px; background: #e8ecea; }
+    .club-photo + .club-info { border-top: 0; }
+    .club-photo button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+    .club-photo button img { transition: transform .25s; }
+    .club-photo button:hover img, .club-photo button:focus-visible img { transform: scale(1.03); }
+    /* Prohlížeč fotky na celou obrazovku (jako ve fotogalerii) */
+    dialog.lightbox { padding: 0; border: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: rgba(0,0,0,0.92); color: #fff; }
+    dialog.lightbox::backdrop { background: rgba(0,0,0,0.92); }
+    .lb-inner { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .lb-inner img { max-width: 100%; max-height: calc(100% - 60px); object-fit: contain; user-select: none; }
+    .lb-caption { margin-top: 10px; font-weight: 600; text-align: center; }
+    .lb-btn { position: absolute; background: rgba(255,255,255,0.15); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; font-size: 1.4em; cursor: pointer; }
+    .lb-btn:hover, .lb-btn:focus-visible { background: rgba(255,255,255,0.35); }
+    .lb-close { top: 12px; right: 12px; }
+    .club-info { padding: 18px 20px 22px; border-top: 1px solid #e0e0e0; }
+   .club-name { text-align: center; color: #2c3e50; font-size: 1.25em; font-weight: 700; margin: 0 0 14px; }
+   .club-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+   .club-card { background: #f4f7f6; border-radius: 8px; padding: 12px 14px; border-left: 4px solid #2c3e50; }
+   .club-card .lbl { display: block; color: #777; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+   .club-card .val { display: block; color: #2c3e50; font-weight: 600; word-break: break-word; }
+   .club-card a { color: #1a5fb4; text-decoration: none; }
+   .club-card a:hover { text-decoration: underline; }
+   .club-sub { margin: 18px 0 8px; color: #555; font-size: 0.85em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; }
+   .club-card .role { display: block; color: #777; font-size: 0.8em; font-weight: 400; }
+   .club-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+   .club-tag { background: rgba(41,128,185,0.1); color: #2980b9; font-size: 0.82em; font-weight: 600; padding: 4px 10px; border-radius: 12px; }
+   /* Týmová fotka na pozadí: plně vidět při zabalených blocích, při rozbalení se ztlumí */
+   body::before {
+     content: '';
+     position: fixed;
+     inset: 0;
+     z-index: -1;
+     background:
+       linear-gradient(rgba(244,247,246,0.35), rgba(244,247,246,0.75)),
+       url('logos/tym.jpg') center / cover no-repeat;
+     transition: opacity 0.4s;
+   }
+   body:has(details[open])::before { opacity: 0.35; }
+   .header-content h1, .header-content h2 { text-shadow: 0 1px 6px rgba(255,255,255,0.9); }
+    .header-content h2 { color: #2c3e50; font-weight: 600; }
+    /* Menší písmo na mobilech – většina velikostí je v em, takže se zmenší úměrně */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (max-width: 768px) {
+      body { font-size: 14px; }
+      th, td { padding: 8px; }
+      .date-header th { padding: 10px 12px; }
+      .date-display { min-width: 0; font-size: 1em; }
+      .date-nav-btn { padding: 6px 12px; margin: 0 6px; }
+      .partners summary, .partners .page-link { padding: 10px 12px; }
+      /* Rozvrh: sloupec Den jen tak široký, jak je potřeba, zbytek dostane Místo */
+      #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(1),
+      #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(2) { width: 1%; }
+      #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(1),
+      #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(2) { white-space: nowrap; }
+      #schedule tbody tr:not(.team-header):not(.team-links) td:nth-child(1) { padding-right: 4px; }
+      tbody tr.team-header td { padding: 6px 6px 3px; }
+      .team-card { padding: 5px 8px 5px 10px; column-gap: 8px; }
+      .team-name { font-size: 1.1em; }
+      .team-arrow { width: 26px; height: 26px; }
+    }
+    @media (max-width: 420px) {
+      body { font-size: 13px; }
+      /* Úzké displeje: zkratky dnů (Po, Út…) a užší okraje, aby se vešlo místo */
+      .day-long { display: none; }
+      .day-short { display: inline; }
+      #schedule th, #schedule td { padding-left: 6px; padding-right: 6px; }
+      .combined { margin-left: 4px; }
+      /* Popisek „Trenér:“ by na úzkém displeji zalamoval řádek */
+      .trainer-label { display: none; }
+    }
+ </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="./">&larr; Rozcestník</a>
+    <div class="header">
+      <div class="header-logo">
+        <img src="logo.png" alt="TJ Sokol Vratimov">
+      </div>
+      <div class="header-content">
+        <h1>TJ Sokol Vratimov</h1>
+        <h2>Volejbalový tým</h2>
+      </div>
+      <div class="header-social">
+        <a href="https://www.facebook.com/profile.php?id=61551862265058" class="fb-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/volejbalvratimov/" class="fb-icon ig-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <details class="partners">
+      <summary>Týmy <small>tréninky, tabulky, program, soupisky</small></summary>
+    <table id="schedule">
+      <tbody>
+         <!-- Přípravka -->
+        <tr class="group-prep group-border-top team-header">
+          <td colspan="3"><div class="team-card team-card-static"><span class="team-name">Přípravka</span><span class="team-trainers"><span class="trainer-label">Trenér: </span>Ramíková Š.</span></div></td>
+        </tr>
+        <tr class="group-prep">
+          <td><span class="day"><span class="day-long">Úterý</span><span class="day-short">Út</span></span></td>
+          <td>14:30 – 16:00</td>
+          <td>Škola</td>
+        </tr>
+        <tr class="group-prep">
+          <td><span class="day"><span class="day-long">Čtvrtek</span><span class="day-short">Čt</span></span></td>
+          <td>15:30 – 17:00<span class="time-note">mladší</span></td>
+          <td>Škola</td>
+        </tr>
+        <tr class="group-prep">
+          <td><span class="day"><span class="day-long">Čtvrtek</span><span class="day-short">Čt</span></span></td>
+          <td>17:00 – 18:30<span class="time-note">starší</span></td>
+          <td>Škola</td>
+        </tr>
+        <!-- U14Z-A -->
+        <tr class="group-u14a group-border-top team-header">
+          <td colspan="3"><a class="team-card" href="tym.html?id=92498"><span class="team-name">U14Z-A</span><span class="team-trainers"><span class="trainer-label">Trenér: </span>Kavala V.</span><span class="team-arrow" aria-hidden="true">→</span></a></td>
+        </tr>
+        <tr class="group-u14a team-links">
+          <td colspan="3"><a href="https://www.cvf.cz/souteze/krajske-souteze?teamId=92498&amp;competitionId=18574&amp;region=Moravskoslezsk%C3%BD&amp;mode=clubs">Program a Výsledky</a><a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=28938&amp;competitionId=18574&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">Tabulka</a></td>
+        </tr>
+        <tr class="group-u14a team-links">
+          <td colspan="3">Turnaje: <a href="https://www.cvf.cz/souteze/krajske-souteze?mode=program&amp;competitionId=18574&amp;region=Moravskoslezsk%C3%BD&amp;filteredGroupId=29916">24.10.</a></td>
+        </tr>
+        <tr class="group-u14a">
+          <td><span class="day"><span class="day-long">Pondělí</span><span class="day-short">Po</span></span></td>
+          <td>14:30 – 16:00</td>
+          <td>Sokolovna</td>
+        </tr>
+        <tr class="group-u14a">
+          <td><span class="day"><span class="day-long">Úterý</span><span class="day-short">Út</span></span></td>
+          <td>14:30 – 16:00</td>
+          <td>Sokolovna</td>
+        </tr>
+        <tr class="group-u14a">
+          <td><span class="day"><span class="day-long">Pátek</span><span class="day-short">Pá</span></span></td>
+          <td>14:30 – 16:30</td>
+          <td>Sokolovna</td>
+        </tr>
+        <tr class="group-u16 group-border-top team-header">
+          <td colspan="3"><a class="team-card" href="tym.html?id=92491"><span class="team-name">U16Z-B</span><span class="team-trainers"><span class="trainer-label">Trenér: </span>Kavala V.</span><span class="team-arrow" aria-hidden="true">→</span></a></td>
+        </tr>
+        <tr class="group-u16 team-links">
+          <td colspan="3"><a href="https://www.cvf.cz/souteze/krajske-souteze?teamId=92491&amp;competitionId=18568&amp;region=Moravskoslezsk%C3%BD&amp;mode=clubs">Program a Výsledky</a><a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=28842&amp;competitionId=18568&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">Tabulka</a></td>
+        </tr>
+        <tr class="group-u16 team-links">
+          <td colspan="3">Turnaje: <a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=29668&amp;competitionId=18568&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">11.10.</a></td>
+        </tr>
+        <!-- U14Z(M)-B -->
+        <tr class="group-u14b group-border-top team-header">
+          <td colspan="3"><div class="team-card team-card-static"><span class="team-name">U14Z-B</span><span class="team-trainers"><span class="trainer-label">Trenér: </span>Cocca M.</span></div></td>
+        </tr>
+        <tr class="group-u14b">
+          <td><span class="day"><span class="day-long">Pondělí</span><span class="day-short">Po</span></span></td>
+          <td>15:30 – 17:00</td>
+          <td>Datyně</td>
+        </tr>
+        <tr class="group-u14b">
+          <td><span class="day"><span class="day-long">Středa</span><span class="day-short">St</span></span></td>
+          <td>14:30 – 16:00</td>
+          <td>Sokolovna</td>
+        </tr>
+
+         <!-- U16Z-A -->
+         <tr class="group-u16 group-border-top team-header">
+          <td colspan="3"><a class="team-card" href="tym.html?id=92493"><span class="team-name">U16Z-A</span><span class="team-trainers"><span class="trainer-label">Trenéři: </span>Špalek J. / Kaločová K.</span><span class="team-arrow" aria-hidden="true">→</span></a></td>
+        </tr>
+        <tr class="group-u16 team-links">
+          <td colspan="3"><a href="https://www.cvf.cz/souteze/krajske-souteze?teamId=92493&amp;competitionId=18568&amp;region=Moravskoslezsk%C3%BD&amp;mode=clubs">Program a Výsledky</a><a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=28842&amp;competitionId=18568&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">Tabulka</a></td>
+        </tr>
+        <tr class="group-u16 team-links">
+          <td colspan="3">Turnaje: <a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=29666&amp;competitionId=18568&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">11.10.</a></td>
+        </tr>
+        <tr class="group-u16">
+           <td><span class="day"><span class="day-long">Pondělí</span><span class="day-short">Po</span></span></td>
+           <td>16:00 – 17:30</td>
+           <td>Sokolovna</td>
+         </tr>
+        <tr class="group-u16">
+          <td><span class="day"><span class="day-long">Úterý</span><span class="day-short">Út</span></span></td>
+          <td>16:00 – 17:30</td>
+          <td>Sokolovna</td>
+        </tr>
+        <tr class="group-u16">
+          <td><span class="day"><span class="day-long">Čtvrtek</span><span class="day-short">Čt</span></span></td>
+          <td>14:45 – 16:30</td>
+          <td>Sokolovna</td>
+        </tr>
+
+        <!-- U18Z -->
+        <tr class="group-u18 group-border-top team-header">
+          <td colspan="3"><a class="team-card" href="tym.html?id=92492"><span class="team-name">U18Z</span><span class="team-trainers"><span class="trainer-label">Trenéři: </span>Kavala T. / Přibylová K.</span><span class="team-arrow" aria-hidden="true">→</span></a></td>
+        </tr>
+        <tr class="group-u18 team-links">
+          <td colspan="3"><a href="https://www.cvf.cz/souteze/krajske-souteze?teamId=92492&amp;competitionId=18566&amp;region=Moravskoslezsk%C3%BD&amp;mode=clubs">Program a Výsledky</a><a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=28840&amp;competitionId=18566&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">Tabulka</a></td>
+        </tr>
+        <tr class="group-u18">
+          <td><span class="day"><span class="day-long">Pondělí</span><span class="day-short">Po</span></span></td>
+          <td>17:30 – 19:00</td>
+          <td>Sokolovna<span class="combined">+U20Z</span></td>
+        </tr>
+        <tr class="group-u18">
+          <td><span class="day"><span class="day-long">Čtvrtek</span><span class="day-short">Čt</span></span></td>
+          <td>16:30 – 18:00</td>
+          <td>Sokolovna<span class="combined">+U20Z</span></td>
+        </tr>
+        <tr class="group-u18">
+          <td><span class="day"><span class="day-long">Pátek</span><span class="day-short">Pá</span></span></td>
+          <td>16:30 – 18:00</td>
+          <td>Sokolovna<span class="combined">+U20Z</span></td>
+        </tr>
+
+        <!-- U20Z -->
+        <tr class="group-u20 group-border-top team-header">
+          <td colspan="3"><a class="team-card" href="tym.html?id=92494"><span class="team-name">U20Z</span><span class="team-trainers"><span class="trainer-label">Trenéři: </span>Kavala T. / Přibylová K.</span><span class="team-arrow" aria-hidden="true">→</span></a></td>
+        </tr>
+        <tr class="group-u20 team-links">
+          <td colspan="3"><a href="https://www.cvf.cz/souteze/krajske-souteze?teamId=92494&amp;competitionId=18564&amp;region=Moravskoslezsk%C3%BD&amp;mode=clubs">Program a Výsledky</a><a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=28838&amp;competitionId=18564&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">Tabulka</a></td>
+        </tr>
+        <tr class="group-u20">
+          <td><span class="day"><span class="day-long">Pondělí</span><span class="day-short">Po</span></span></td>
+          <td>17:30 – 19:00</td>
+          <td>Sokolovna<span class="combined">+U18Z</span></td>
+        </tr>
+        <tr class="group-u20">
+          <td><span class="day"><span class="day-long">Úterý</span><span class="day-short">Út</span></span></td>
+          <td>17:30 – 19:30</td>
+          <td>Sokolovna<span class="combined">+Ženy</span></td>
+        </tr>
+        <tr class="group-u20">
+          <td><span class="day"><span class="day-long">Čtvrtek</span><span class="day-short">Čt</span></span></td>
+          <td>16:30 – 18:00</td>
+          <td>Sokolovna<span class="combined">+U18Z</span></td>
+        </tr>
+        <tr class="group-u20">
+          <td><span class="day"><span class="day-long">Pátek</span><span class="day-short">Pá</span></span></td>
+          <td>16:30 – 18:00</td>
+          <td>Sokolovna<span class="combined">+U18Z</span></td>
+        </tr>
+        <!-- Ženy -->
+        <tr class="group-zeny group-border-top team-header">
+          <td colspan="3"><a class="team-card" href="tym.html?id=94459"><span class="team-name">Ženy</span><span class="team-trainers"><span class="trainer-label">Trenéři: </span>Kavala T. / Kavala V.</span><span class="team-arrow" aria-hidden="true">→</span></a></td>
+        </tr>
+        <tr class="group-zeny team-links">
+          <td colspan="3"><a href="https://www.cvf.cz/souteze/krajske-souteze?teamId=94459&amp;competitionId=18793&amp;region=Moravskoslezsk%C3%BD&amp;mode=clubs">Program a Výsledky</a><a href="https://www.cvf.cz/souteze/krajske-souteze?filteredGroupId=29344&amp;competitionId=18793&amp;region=Moravskoslezsk%C3%BD&amp;mode=scoreboard">Tabulka</a></td>
+        </tr>
+        <tr class="group-zeny">
+          <td><span class="day"><span class="day-long">Úterý</span><span class="day-short">Út</span></span></td>
+          <td>17:30 – 19:30</td>
+          <td>Sokolovna<span class="combined">+U20Z</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+    </details>
+
+    <!-- Zápasy z eZapis (data z current.json, generuje GitHub Action) -->
+    <details class="partners">
+      <summary>Aktuální zápasy <small class="ez">eZapis</small> <small>8 dní dopředu</small></summary>
+      <table class="today-table">
+        <tbody id="todayMatches">
+          <tr><td colspan="3" class="today-info">Načítání dat...</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details class="partners">
+      <summary>Odehrané zápasy <small class="ez">eZapis</small> <small>8 dní zpět</small></summary>
+      <table class="today-table">
+        <tbody id="pastMatches">
+          <tr><td colspan="3" class="today-info">Načítání dat...</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <!-- Historie je samostatná stránka (data z historyRRRRRR.json) -->
+    <div class="partners">
+      <a class="page-link" href="historie.html">Historie <small>výsledky minulých sezón</small></a>
+    </div>
+
+    <!-- O nás (data z club.json, generuje GitHub Action) -->
+    <details class="partners">
+      <summary>O nás <small>kontakty a údaje o klubu</small></summary>
+      <!-- Fotka sokolovny: loading="lazy" uvnitř sbaleného <details> = náhled (720 px, ~45 kB)
+           se stáhne až po rozbalení; plná verze (1280 px, ~135 kB) až po kliknutí -->
+      <figure class="club-photo">
+        <button type="button" id="clubPhotoBtn" aria-label="Zvětšit fotku: Sokolovna Vratimov">
+          <img src="foto/nahled/hala.webp"
+               width="720" height="365" loading="lazy" decoding="async"
+               alt="Sokolovna TJ Sokol Vratimov">
+        </button>
+      </figure>
+      <!-- Prohlížeč fotky na celou obrazovku (stejný jako ve fotogalerii) -->
+      <dialog class="lightbox" id="lightbox" aria-label="Prohlížeč fotky">
+        <div class="lb-inner">
+          <img id="lbImg" alt="">
+          <div class="lb-caption">Sokolovna Vratimov</div>
+          <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Zavřít">✕</button>
+        </div>
+      </dialog>
+      <div id="clubInfo" class="club-info"><p class="today-info">Načítání dat...</p></div>
+    </details>
+
+    <!-- Fotogalerie je samostatná stránka, aby se fotky nestahovaly při každém načtení rozpisu -->
+    <div class="partners">
+      <a class="page-link" href="fotogalerie.html">Fotogalerie <small>fotky týmů</small></a>
+    </div>
+
+    <!-- Partneři (výchozí stav: sbaleno). Další přidejte jako další <a class="partner"> -->
+    <details class="partners">
+      <summary>Partneři</summary>
+      <div class="partners-list">
+        <a class="partner partner-dark" href="https://www.unasdomavratimov.cz/" target="_blank" rel="noopener noreferrer" title="U nás doma Vratimov"><img src="logos/unasdoma.webp" alt="U nás doma Vratimov"></a>
+        <a class="partner" href="https://www.vratimov.cz/" target="_blank" rel="noopener noreferrer" title="Město Vratimov"><img src="logos/vratimov.png" alt="Město Vratimov" loading="lazy"><span class="partner-caption">VRATIMOV</span></a>
+        <a class="partner" href="https://www.lenzing.com/" target="_blank" rel="noopener noreferrer" title="Lenzing"><img src="logos/lenzing.png" alt="Lenzing" loading="lazy"></a>
+        <a class="partner" href="https://www.huisman-cz.com/cs/uvod/" target="_blank" rel="noopener noreferrer" title="Huisman"><img src="logos/huisman.png" alt="Huisman" loading="lazy"></a>
+        <a class="partner" href="https://www.airport-ostrava.cz/" target="_blank" rel="noopener noreferrer" title="Letiště Ostrava"><img src="logos/airport.svg" alt="Letiště Ostrava" loading="lazy"></a>
+        <a class="partner" href="https://www.stolarstvi-ramik.cz/" target="_blank" rel="noopener noreferrer" title="Truhlářství Ramík"><img src="logos/ramik.png" alt="Truhlářství Ramík" loading="lazy"></a>
+        <a class="partner partner-dark" href="https://www.spetech.cz/" target="_blank" rel="noopener noreferrer" title="SPETECH Technology"><img src="logos/spetech.png" alt="SPETECH Technology"></a>
+        <a class="partner partner-fcc" href="https://www.fcc-group.eu/ceska-republika/uvod" target="_blank" rel="noopener noreferrer" title="FCC Environment"><img src="logos/fcc.webp" alt="FCC Environment" loading="lazy"></a>
+        <a class="partner" href="https://nsa.gov.cz/" target="_blank" rel="noopener noreferrer" title="Národní sportovní agentura"><img src="logos/nsa.svg" alt="Národní sportovní agentura" loading="lazy"></a>
+        <a class="partner" href="https://obecvaclavovice.cz/" target="_blank" rel="noopener noreferrer" title="Obec Václavovice"><img src="logos/vaclavovice.svg" alt="Obec Václavovice" loading="lazy"></a>
+
+      </div>
+    </details>
+
+    <footer>
+      <!-- Ikony jsou uložené lokálně v logos/ikony/ (40 px WebP), FB a Instagram z Font Awesome -->
+      <p class="footer-links">
+        <a href="https://www.cvf.cz/"><img src="logos/ikony/cvf.webp" alt="" width="20" height="20" loading="lazy">CVF</a>
+        <a href="https://old.cvf.cz/"><img src="logos/ikony/cvf-old.webp" alt="" width="20" height="20" loading="lazy">Starý CVF</a>
+        <a href="https://ezapis.cvf.cz/"><img src="logos/ikony/ezapis.webp" alt="" width="20" height="20" loading="lazy">eZapis</a>
+        <a href="https://eos.sokolvratimov.cz/"><img src="logos/ikony/eos.webp" alt="" width="20" height="20" loading="lazy">eos Vratimov</a>
+        <a href="https://sokolvratimov.cz/"><img src="logos/ikony/sokol.webp" alt="" width="20" height="20" loading="lazy">Sokol Vratimov</a>
+        <a class="footer-social" href="https://www.facebook.com/profile.php?id=61551862265058"><i class="fab fa-facebook" aria-hidden="true"></i>Facebook</a>
+        <a class="footer-social" href="https://www.instagram.com/volejbalvratimov/"><i class="fab fa-instagram" aria-hidden="true"></i>Instagram</a>
+      </p>
+    </footer>
+  </div>
+  <script>
+    // Pamatuj si rozbalené/zabalené bloky (po návratu z tym.html zůstanou rozbalené, jak je uživatel nechal)
+    (function () {
+      let saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem('openBlocks') || '{}'); } catch (e) { /* ignoruj */ }
+      document.querySelectorAll('details.partners').forEach((d, i) => {
+        if (saved[i] !== undefined) d.open = saved[i];
+        d.addEventListener('toggle', () => {
+          saved[i] = d.open;
+          try { sessionStorage.setItem('openBlocks', JSON.stringify(saved)); } catch (e) { /* ignoruj */ }
+        });
+      });
+    })();
+
+    // Termín a hala zápasu podle matchId z team.json
+    let matchInfo = {};
+    let matchByTeams = {};
+    const normName = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]/g, '');
+    let matchInfoLoaded = 0;
+    async function loadMatchInfo() {
+      if (Date.now() - matchInfoLoaded < 5 * 60 * 1000) return;
+      try {
+        const res = await fetch(`team.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const info = {};
+        const byTeams = {};
+        (data.collection || []).forEach(t => (t.leagueGroups || []).forEach(g => {
+          ((g.schedule && g.schedule.responseData) || []).forEach(m => {
+            if (m.matchId == null) return;
+            const hall = m.hallResponse && m.hallResponse.value
+              ? String(m.hallResponse.value).replace(/\s+/g, ' ').trim() : '';
+            const rec = { start: m.matchStart, hall };
+            info[m.matchId] = rec;
+            // záložní klíč (datum + domácí + hosté), když se matchId v eZapis liší
+            const key = `${String(m.matchStart || '').slice(0, 10)}|${normName(m.homeName)}|${normName(m.guestName)}`;
+            (byTeams[key] = byTeams[key] || []).push(rec);
+          });
+        }));
+        matchInfo = info;
+        matchByTeams = byTeams;
+        matchInfoLoaded = Date.now();
+      } catch (e) { /* bez termínů a hal se zápasy zobrazí jako dřív */ }
+    }
+
+    function matchWhen(href, date, tymy) {
+      const id = (String(href || '').match(/[?&]match=(\d+)/) || [])[1];
+      let mi = id && matchInfo[id];
+      if (!mi && date && tymy) {
+        // záloha: shoda podle data a dvojice týmů (jen pokud je jednoznačná)
+        const parts = String(tymy).split(' - ');
+        for (let i = 1; i < parts.length && !mi; i++) {
+          const key = `${date}|${normName(parts.slice(0, i).join(' - '))}|${normName(parts.slice(i).join(' - '))}`;
+          const list = matchByTeams[key];
+          if (list && list.length === 1) mi = list[0];
+        }
+      }
+      if (!mi) return null;
+      const d = new Date(mi.start);
+      const when = isNaN(d) ? '' : d.toLocaleTimeString('cs-CZ', {
+        timeZone: 'Europe/Prague', hour: '2-digit', minute: '2-digit'
+      });
+      return { when, hall: mi.hall };
+    }
+
+    function renderMatches(allDays, tbody, isToday = false) {
+      if (!allDays.length) {
+        tbody.innerHTML = '<tr><td colspan="3" class="today-info">Žádná data</td></tr>';
+        return;
+      }
+
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      let html = '';
+
+      allDays.forEach((day, dayIdx) => {
+        const date = new Date(day.date + 'T00:00:00');
+        const dateStr = date.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' });
+        const isFirstDay = dayIdx === 0;
+        const displayDateStr = isToday && isFirstDay ? `Dnes ${dateStr}` : dateStr;
+
+        // Zobrazit první den vždy (pokud je s budoucími) nebo jen když má zápasy (pokud je s minulými)
+        if (day.matches.length || (isToday && isFirstDay)) {
+          html += `<tr class="date-header"><th colspan="3">${displayDateStr}</th></tr>`;
+          if (day.matches.length) {
+            day.matches.forEach((m, mIdx) => {
+              let badge = '';
+              if (m.badge) {
+                const cls = m.badge.includes('PLAY') ? 'status-play' : m.badge.includes('PAUSE') ? 'status-pause' : '';
+                badge = ` <span class="status-badge ${cls}">${esc(m.badge)}</span>`;
+              }
+              const mt = String(m.stav || '').match(/^\s*([^()]*?)\s*(?:\((.*)\))?\s*$/);
+              const vysledek = (mt && mt[1]) || m.stav || '-';
+              const sety = mt && mt[2] ? mt[2].split(',').map(x => x.trim()).filter(Boolean).join(', ') : '';
+              const href = esc(m.href);
+
+              const firstRow = mIdx === 0;
+              let when = matchWhen(m.href, day.date, m.tymy);
+              // záloha: čas z eZapis (current.json), když v team.json termín chybí
+              if (m.cas && (!when || !when.when)) when = { when: m.cas, hall: when ? when.hall : '' };
+              // 1. skupina + soupeři, 2. čas + hala (pokud jsou k dispozici), 3. výsledek
+              html += `
+                <tr class="today-row ${firstRow ? 'match-first' : ''} ${when ? 'has-when' : ''}" data-href="${href}"><th>${esc(m.skupina)} ${esc(m.cislo)}</th><td class="match-teams" colspan="2">${esc(m.tymy)}</td></tr>`;
+              if (when) {
+                html += `
+                <tr class="today-row when-row" data-href="${href}"><th>${esc(when.when)}</th><td class="match-when" colspan="2">${esc(when.hall)}</td></tr>`;
+              }
+
+              // Zobrazuj řádek výsledku jen pro dnešní den a minulé zápasy
+              if (!isToday || isFirstDay) {
+                html += `
+                <tr class="today-row" data-href="${href}"><th>Výsledek</th><td colspan="2"><span class="match-score">${esc(vysledek)}</span>${sety ? ` <span class="match-sets">(${esc(sety)})</span>` : ''}${badge}</td></tr>`;
+              }
+            });
+          } else if (isToday && isFirstDay) {
+            html += `<tr><td colspan="3" class="today-info">Dnes žádné zápasy</td></tr>`;
+          }
+        }
+      });
+
+      tbody.innerHTML = html;
+
+      // Přidej event listenery
+      tbody.querySelectorAll('tr[data-href]').forEach(r => {
+        const group = () => tbody.querySelectorAll(`tr[data-href="${CSS.escape(r.dataset.href)}"]`);
+        r.addEventListener('click', () => window.open(r.dataset.href, '_blank', 'noopener'));
+        r.addEventListener('mouseenter', () => group().forEach(x => x.classList.add('hover')));
+        r.addEventListener('mouseleave', () => group().forEach(x => x.classList.remove('hover')));
+      });
+    }
+
+    async function loadMatches() {
+      try {
+        const res = await fetch(`current.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        await loadMatchInfo();
+
+        // Načti minulé zápasy
+        const pastDays = data.past_days || [];
+        const pastTbody = document.getElementById('pastMatches');
+        if (pastDays.length) {
+          renderMatches(pastDays, pastTbody, false);
+        } else {
+          pastTbody.innerHTML = '<tr><td colspan="3" class="today-info">Žádné minulé zápasy</td></tr>';
+        }
+
+        // Načti budoucí zápasy
+        const allDays = data.days || [];
+        if (!allDays.length) {
+          const todayTbody = document.getElementById('todayMatches');
+          todayTbody.innerHTML = '<tr><td colspan="3" class="today-info">Žádná data</td></tr>';
+          return;
+        }
+
+        // Najdi dnešní den a přesuneme ho na začátek
+        const today = new Date();
+        const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        const todayIndex = allDays.findIndex(d => d.date === todayStr);
+
+        // Seřaď dny tak, aby dnešek byl první
+        let sortedDays = allDays;
+        if (todayIndex > 0) {
+          sortedDays = [allDays[todayIndex], ...allDays.slice(0, todayIndex), ...allDays.slice(todayIndex + 1)];
+        }
+
+        const todayTbody = document.getElementById('todayMatches');
+        renderMatches(sortedDays, todayTbody, true);
+      } catch (e) {
+        const pastTbody = document.getElementById('pastMatches');
+        const todayTbody = document.getElementById('todayMatches');
+        const msg = `Chyba: ${String(e.message)}`;
+        pastTbody.innerHTML = `<tr><td colspan="3" class="today-info">${msg}</td></tr>`;
+        todayTbody.innerHTML = `<tr><td colspan="3" class="today-info">${msg}</td></tr>`;
+      }
+    }
+
+    // Podpis „kostry“ stránky (bloky, styly, skript) – když se liší od čerstvé verze, stránka se načte znovu
+    const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+    const pageSignature = d => [
+      (d.querySelector('title') || {}).textContent || '',
+      [...d.querySelectorAll('details > summary')].map(s => s.textContent.replace(/\s+/g, ' ').trim()).join('|'),
+      hashStr([...d.querySelectorAll('style')].map(s => s.textContent).join('')),
+      hashStr([...d.querySelectorAll('script')].map(s => s.textContent).join('')),
+    ].join('#');
+
+    async function refreshStatic() {
+      try {
+        // cache:'reload' obejde (a zároveň aktualizuje) HTTP cache, kterou iOS/Safari u stránek drží dlouho
+        const res = await fetch(`${location.pathname}?t=${Date.now()}`, { cache: 'reload' });
+        if (!res.ok) return;
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        if (pageSignature(doc) !== pageSignature(document)) {
+          // Nová verze stránky – načti ji znovu (nejvýš jednou za minutu, aby nevznikla smyčka)
+          const last = Number(sessionStorage.getItem('reloadedAt') || 0);
+          if (Date.now() - last > 60000) {
+            sessionStorage.setItem('reloadedAt', String(Date.now()));
+            location.reload();
+            return;
+          }
+        }
+        const swap = sel => {
+          const n = doc.querySelector(sel), o = document.querySelector(sel);
+          if (n && o && n.innerHTML !== o.innerHTML) o.innerHTML = n.innerHTML;
+        };
+        swap('#schedule');
+        swap('footer');
+        fitFooter();
+      } catch (e) { /* ignoruj, zkusí se příště */ }
+    }
+
+    // O klubu (club.json) – struktura odpovědi API se hledá tolerantně podle názvů klíčů
+    const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function findScalar(obj, re, depth = 0) {
+      if (!obj || typeof obj !== 'object' || depth > 3) return '';
+      for (const [k, v] of Object.entries(obj)) {
+        if (re.test(k) && (typeof v === 'string' || typeof v === 'number') && String(v).trim()) return String(v).trim();
+      }
+      for (const v of Object.values(obj)) {
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
+          const r = findScalar(v, re, depth + 1);
+          if (r) return r;
+        }
+      }
+      return '';
+    }
+    function findPeople(obj, depth = 0, out = []) {
+      if (!obj || typeof obj !== 'object' || depth > 4) return out;
+      if (Array.isArray(obj)) {
+        obj.forEach(o => {
+          if (o && typeof o === 'object' && !Array.isArray(o)) {
+            const name = findScalar(o, /^(name|fullName|displayName)$/i)
+              || [findScalar(o, /^(first_?name|jmeno)$/i), findScalar(o, /^(last_?name|surname|prijmeni)$/i)].filter(Boolean).join(' ');
+            const email = findScalar(o, /e-?mail/i), phone = findScalar(o, /(phone|telefon|mobil|^tel$)/i);
+            if (name && (email || phone)) out.push({ name, role: findScalar(o, /^(role|function|funkce|position|title)$/i), email, phone });
+            else findPeople(o, depth + 1, out);
+          }
+        });
+      } else {
+        Object.values(obj).forEach(v => findPeople(v, depth + 1, out));
+      }
+      return out;
+    }
+    function renderClub(d) {
+      const box = document.getElementById('clubInfo');
+      let c = d.data || d.club || d.collection || d;
+      if (Array.isArray(c)) c = c[0] || {};
+      const name = findScalar(c, /^(name|nazev|clubName|fullName|title)$/i);
+      const street = findScalar(c, /^(street|ulice|address|adresa)$/i);
+      const city = findScalar(c, /^(city|obec|mesto|town)$/i);
+      const zip = findScalar(c, /^(zip|zipCode|psc|postalCode)$/i);
+      const address = [street, [zip, city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+      let web = findScalar(c, /(web|www|url|homepage)/i);
+      const rows = [
+        ['Adresa', address],
+        ['E-mail', findScalar(c, /e-?mail/i), v => `<a href="mailto:${escHtml(v)}">${escHtml(v)}</a>`],
+        ['Telefon', findScalar(c, /(phone|telefon|mobil|^tel$)/i), v => `<a href="tel:${escHtml(v.replace(/\s+/g, ''))}">${escHtml(v)}</a>`],
+        ['Web', web, v => { const u = /^https?:/i.test(v) ? v : 'https://' + v; return `<a href="${escHtml(u)}" target="_blank" rel="noopener noreferrer">${escHtml(v.replace(/^https?:\/\//i, ''))}</a>`; }],
+        ['IČO', findScalar(c, /^(ico|ic|companyId|regNumber)$/i)],
+        ['Bankovní účet', findScalar(c, /(bank|account|ucet)/i)],
+      ].filter(r => r[1]);
+      const card = (lbl, val, fmt) => `<div class="club-card"><span class="lbl">${escHtml(lbl)}</span><span class="val">${fmt ? fmt(val) : escHtml(val)}</span></div>`;
+      let html = name ? `<p class="club-name">${escHtml(name)}</p>` : '';
+      if (rows.length) html += `<div class="club-grid">${rows.map(r => card(r[0], r[1], r[2])).join('')}</div>`;
+      const persons = (c.responsiblePersons || []).map(p => ({
+        name: [p.title, p.firstName, p.lastName, p.titleAfter].filter(Boolean).join(' ').trim(),
+      })).filter(p => p.name);
+      if (persons.length) {
+        html += '<p class="club-sub">Odpovědné osoby</p><div class="club-grid">'
+          + persons.map(p => `<div class="club-card"><span class="val">${escHtml(p.name)}</span></div>`).join('') + '</div>';
+      }
+      const comps = (c.competitions || []).map(x => x.competitionName).filter(Boolean);
+      if (comps.length) {
+        html += '<p class="club-sub">Soutěže</p><div class="club-tags">'
+          + comps.map(n => `<span class="club-tag">${escHtml(n)}</span>`).join('') + '</div>';
+      }
+      const people = findPeople({ ...c, responsiblePersons: undefined });
+      if (people.length) {
+        html += '<p class="club-sub">Kontaktní osoby</p><div class="club-grid">' + people.map(p =>
+          `<div class="club-card"><span class="val">${escHtml(p.name)}${p.role ? `<span class="role">${escHtml(p.role)}</span>` : ''}</span>`
+          + (p.email ? `<span class="val"><a href="mailto:${escHtml(p.email)}">${escHtml(p.email)}</a></span>` : '')
+          + (p.phone ? `<span class="val"><a href="tel:${escHtml(p.phone.replace(/\s+/g, ''))}">${escHtml(p.phone)}</a></span>` : '')
+          + '</div>').join('') + '</div>';
+      }
+      box.innerHTML = html || '<p class="today-info">Údaje o klubu se připravují</p>';
+    }
+    async function loadClub() {
+      try {
+        const res = await fetch(`club.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        renderClub(await res.json());
+      } catch (e) {
+        document.getElementById('clubInfo').innerHTML = '<p class="today-info">Údaje o klubu se připravují</p>';
+      }
+    }
+    loadClub();
+    // Patička: FB a Instagram jen pokud se odkazy vejdou do 2 řádků
+    function fitFooter() {
+      const footer = document.querySelector('footer');
+      const links = footer && footer.querySelector('.footer-links');
+      if (!links) return;
+      footer.classList.remove('no-social');
+      const rows = new Set([...links.children].map(a => Math.round(a.offsetTop)));
+      if (rows.size > 2) footer.classList.add('no-social');
+    }
+    fitFooter();
+    new ResizeObserver(fitFooter).observe(document.documentElement);
+    if (document.fonts) document.fonts.ready.then(fitFooter);
+    setInterval(() => { if (!document.hidden) loadClub(); }, 5 * 60 * 1000);
+
+    loadMatches();
+    refreshStatic(); // hned po otevření ověř, jestli není k dispozici novější verze stránky
+    // Pull-to-refresh pro iOS (Safari/PWA), kde není nativně podporován
+    (function () {
+      const ind = document.createElement('div');
+      ind.className = 'ptr-indicator';
+      document.body.appendChild(ind);
+      const THRESHOLD = 70;
+      let startY = null, pulled = 0, busy = false;
+
+      window.addEventListener('touchstart', e => {
+        startY = (window.scrollY <= 0 && !busy) ? e.touches[0].clientY : null;
+        pulled = 0;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', e => {
+        if (startY === null) return;
+        pulled = e.touches[0].clientY - startY;
+        if (pulled > 20 && window.scrollY <= 0) {
+          ind.textContent = pulled >= THRESHOLD ? 'Pusťte pro obnovení' : 'Přetáhněte dolů pro obnovení';
+          ind.classList.add('visible');
+        } else {
+          ind.classList.remove('visible');
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', async () => {
+        if (startY === null) return;
+        const doRefresh = pulled >= THRESHOLD && window.scrollY <= 0;
+        startY = null;
+        if (!doRefresh) { ind.classList.remove('visible'); return; }
+        busy = true;
+        ind.textContent = 'Obnovuji…';
+        await Promise.all([loadMatches(), refreshStatic()]);
+        ind.classList.remove('visible');
+        busy = false;
+      }, { passive: true });
+    })();
+    // Automatické obnovení dat každou minutu
+    setInterval(() => { if (!document.hidden) loadMatches(); }, 60000);
+    // Statický obsah (rozvrh, patička) jednou za 5 minut
+    let lastStatic = Date.now();
+    const STATIC_INTERVAL = 5 * 60 * 1000;
+    const maybeRefreshStatic = () => {
+      if (!document.hidden && Date.now() - lastStatic >= STATIC_INTERVAL) {
+        lastStatic = Date.now();
+        refreshStatic();
+      }
+    };
+    setInterval(maybeRefreshStatic, 30000);
+    // Fotka sokolovny v sekci O nás – prohlížeč na celou obrazovku, plná fotka se stáhne až po kliknutí
+    (() => {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      document.getElementById('clubPhotoBtn').addEventListener('click', () => {
+        if (!lbImg.getAttribute('src')) { lbImg.src = 'foto/hala.webp'; lbImg.alt = 'Sokolovna TJ Sokol Vratimov'; }
+        lb.showModal();
+      });
+      document.getElementById('lbClose').addEventListener('click', () => lb.close());
+      // Klik mimo fotku zavře prohlížeč
+      lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-inner')) lb.close(); });
+    })();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) { loadMatches(); lastStatic = Date.now(); refreshStatic(); }
+    });
+  </script>
+</body>
+</html>
