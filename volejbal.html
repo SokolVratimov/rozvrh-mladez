@@ -399,17 +399,17 @@
      display: inline-block;
       text-align: center;
    }
-   /* Odkaz zpět na rozcestník: šipka v kolečku vedle loga */
+   /* Odkaz zpět na rozcestník: červená šipka v průhledném kolečku (stejná jako na stránkách Sokola) */
    .header-left { justify-self: start; display: flex; align-items: center; gap: 10px; }
    .back {
      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
      width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box;
-     color: #1a5fb4; text-decoration: none; font-size: 1.2em; line-height: 1;
-     border: 1px solid #1a5fb4; background: transparent;
+     color: #e40521; text-decoration: none; font-size: 20px; line-height: 1;
+     border: 1px solid #e40521; background: transparent;
      transition: background .15s, color .15s;
    }
-   @media (max-width: 768px) { .header-left { gap: 6px; } .back { width: 30px; height: 30px; font-size: 1em; } }
-   .back:hover, .back:focus-visible { background: #1a5fb4; color: #fff; }
+   .back:hover, .back:focus-visible { background: #e40521; color: #fff; }
+   @media (max-width: 768px) { .header-left { gap: 6px; } .back { width: 30px; height: 30px; font-size: 17px; } }
    /* Partneři: sbalitelný panel nad rozvrhem */
    .partners { margin-bottom: 16px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden; }
    .partners:not([open]) { background: rgba(255,255,255,0.5); transition: background 0.3s; }

@@ -15,7 +15,11 @@ body {
   font-size: 17px;
   line-height: 1.7;
   color: var(--text);
-  background: var(--bg) url("img/budova.webp") center / cover fixed no-repeat;
+  /* Lehce zesvětlená fotka na pozadí (jako na rozcestníku a stránce Volejbal) */
+  background:
+    linear-gradient(rgba(244,247,246,0.35), rgba(244,247,246,0.75)),
+    var(--bg) url("img/budova.webp") center / cover no-repeat;
+  background-attachment: fixed;
 }
 a { color: var(--accent); overflow-wrap: anywhere; }
 a:hover, a:focus-visible { color: var(--text-2); }
@@ -30,7 +34,7 @@ p { margin: 0 0 1.5em; }
 .site { max-width: 1200px; margin: 0 auto; }
 
 /* Hlavička: šipka zpět na rozcestník (průhledné kolečko) + logo s názvem */
-.site-header { background: #fff; }
+.site-header { background: rgba(255,255,255,0.8); }
 .brand-row { position: relative; display: flex; align-items: center; justify-content: center; padding: 20px 76px; }
 .back {
   position: absolute; left: 40px; top: 50%; transform: translateY(-50%);
@@ -133,13 +137,27 @@ dialog.lightbox::backdrop { background: rgba(0,0,0,.92); }
   .brand-row { padding: 16px 56px; }
   .back { left: 20px; width: 30px; height: 30px; font-size: 17px; }
   .brand span { font-size: 22px; }
+  /* Hamburger: výrazný červený pruh, ikona se po otevření změní na křížek */
   .menu-toggle {
-    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-    background: none; border: 0; padding: 0 20px; line-height: 60px; font: inherit; font-size: 15px; color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%;
+    background: var(--accent); border: 0; padding: 0 20px; font: inherit;
+    line-height: 52px; font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; cursor: pointer;
   }
-  .main-nav ul { display: none; flex-direction: column; padding: 0; }
+  .menu-toggle:hover, .menu-toggle:focus-visible { background: #c10018; }
+  .menu-ikona {
+    position: relative; width: 26px; height: 3px; border-radius: 2px; background: currentColor;
+    box-shadow: 0 -8px 0 currentColor, 0 8px 0 currentColor;
+  }
+  .main-nav.open .menu-ikona { background: transparent; box-shadow: none; height: 26px; }
+  .main-nav.open .menu-ikona::before, .main-nav.open .menu-ikona::after {
+    content: ''; position: absolute; left: 0; top: 50%; width: 26px; height: 3px; margin-top: -1.5px;
+    border-radius: 2px; background: currentColor; transform: rotate(45deg);
+  }
+  .main-nav.open .menu-ikona::after { transform: rotate(-45deg); }
+  .main-nav ul { display: none; flex-direction: column; padding: 0; background: #fff; border-bottom: 3px solid var(--accent); }
   .main-nav.open ul { display: flex; }
-  .main-nav a { line-height: 50px; text-align: center; border-top: 1px solid #f0f0f0; }
+  .main-nav a { line-height: 52px; text-align: center; font-size: 17px; font-weight: 600; color: var(--text); border-top: 1px solid #eee; }
+  .main-nav a[aria-current="page"] { background: #fdeef0; color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
   .site-content { flex-direction: column; align-items: stretch; gap: 0; margin-top: 20px; }
   .sidebar { flex: none; }
   .box { padding: 30px; }

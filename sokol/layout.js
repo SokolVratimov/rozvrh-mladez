@@ -30,7 +30,7 @@
           </a>
         </div>
         <nav class="main-nav" aria-label="Hlavní menu">
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-ikona" aria-hidden="true"></span>Menu</button>
           <ul id="menu">${polozky}</ul>
         </nav>
       </header>`);
