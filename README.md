@@ -263,7 +263,9 @@ jako pull request. Na web se aktualita dostane jen po mergi PR správcem.
   obrázky v `sokol/img/aktuality/`; bez perexu se v seznamu zobrazí celý text
 - po pushi do `main` workflow `aktuality.yml` spustí `scripts/build_aktuality.py` a commitne `sokol/aktuality.json`
 - workflow `aktuality-autori.yml` zavře PR s aktualitou od autora, který není v `.github/aktuality-autori.txt`
-  (správce a collaborators jsou povoleni vždy), a povoleným autorům přidá komentář s odkazem na náhled
+  (správce a collaborators jsou povoleni vždy), a povoleným autorům přidá komentář s odkazem na náhled.
+  Běží přes `pull_request_target`, který GitHub na veřejných repech ve výchozím stavu blokuje
+  (`startup_failure`); povoluje ho policy v Settings → Actions → Policies, omezená jen na tento workflow
 - náhled nepublikované aktuality: `sokol/aktualita.html?pr=ČÍSLO_PR` (načítá soubory z forku autora přes GitHub API)
 - úprava publikované aktuality vytvoří nový PR, takže znovu prochází schválením
 
