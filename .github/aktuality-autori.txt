@@ -1,0 +1,3 @@
+# GitHub účty, které smějí posílat aktuality přes editor (/admin/).
+# Jeden login na řádek, bez @. Řádky začínající # se ignorují.
+# Pull requesty od ostatních (kromě správců repa) se automaticky zavřou.
