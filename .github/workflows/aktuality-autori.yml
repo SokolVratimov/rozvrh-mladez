@@ -26,6 +26,7 @@ jobs:
           ASSOC: ${{ github.event.pull_request.author_association }}
           ACTION: ${{ github.event.action }}
           REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
         run: |
           case "$ASSOC" in
             OWNER|MEMBER|COLLABORATOR) allowed=1 ;;
@@ -47,7 +48,7 @@ jobs:
           fi
 
           if [ "$ACTION" != "synchronize" ]; then
-            gh pr comment "$PR" -R "$REPO" -b "👀 Náhled aktuality: https://tjsokolvratimov.cz/sokol/aktualita.html?pr=$PR
+            gh pr comment "$PR" -R "$REPO" -b "@$OWNER 👀 Náhled aktuality: https://tjsokolvratimov.cz/sokol/aktualita.html?pr=$PR
 
           Schválení = **Merge pull request**. Do pár minut se aktualita objeví na webu."
           fi
