@@ -284,6 +284,8 @@ do `.github/aktuality-autori.txt`.
 
 ### Jak autor napíše aktualitu
 
+Návod k poslání autorům je na stránce `https://tjsokolvratimov.cz/admin/navod.html` (soubor `admin/navod.html`).
+
 1. Otevře `https://tjsokolvratimov.cz/admin/` a přihlásí se přes GitHub.
 2. Při prvním přihlášení potvrdí vytvoření forku.
 3. Klikne na **＋ Aktualita**, vyplní ho a uloží.
