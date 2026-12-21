@@ -26,6 +26,8 @@ function auth(url, env) {
     redirect_uri: `${url.origin}/callback`,
     scope,
     state,
+    // GitHub vždy nabídne výběr účtu (jinak po odhlášení z editoru přihlásí stejný účet)
+    prompt: "select_account",
   });
   return new Response(null, {
     status: 302,
