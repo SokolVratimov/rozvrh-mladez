@@ -21,15 +21,14 @@
     const polozky = MENU.map(([id, href, nazev]) =>
       `<li><a href="${href}"${id === aktivni ? ' aria-current="page"' : ""}>${nazev}</a></li>`).join("");
     vlozit(`
-      <div class="topbar">
-        <a href="../">&larr; Rozcestník</a>
-        <a href="../volejbal.html">Volejbal &rarr;</a>
-      </div>
       <header class="site-header">
-        <a class="brand" href="./">
-          <img src="img/sokol-logo.png" alt="" width="38" height="38">
-          <span>TJ Sokol Vratimov</span>
-        </a>
+        <div class="brand-row">
+          <a class="back" href="../" aria-label="Zpět na rozcestník" title="Rozcestník">&larr;</a>
+          <a class="brand" href="./">
+            <img src="img/sokol-logo.png" alt="" width="38" height="38">
+            <span>TJ Sokol Vratimov</span>
+          </a>
+        </div>
         <nav class="main-nav" aria-label="Hlavní menu">
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
           <ul id="menu">${polozky}</ul>

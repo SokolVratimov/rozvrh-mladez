@@ -29,14 +29,18 @@ p { margin: 0 0 1.5em; }
 
 .site { max-width: 1200px; margin: 0 auto; }
 
-/* Horní lišta s odkazem zpět na rozcestník */
-.topbar { display: flex; justify-content: space-between; gap: 10px; padding: 6px 40px; background: var(--text); font-size: 14px; }
-.topbar a { color: #fff; text-decoration: none; opacity: .85; }
-.topbar a:hover, .topbar a:focus-visible { opacity: 1; color: #fff; text-decoration: underline; }
-
-/* Hlavička */
+/* Hlavička: šipka zpět na rozcestník (průhledné kolečko) + logo s názvem */
 .site-header { background: #fff; }
-.brand { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 20px 40px; text-decoration: none; color: var(--text); }
+.brand-row { position: relative; display: flex; align-items: center; justify-content: center; padding: 20px 76px; }
+.back {
+  position: absolute; left: 40px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--accent);
+  color: var(--accent); background: transparent; text-decoration: none; font-size: 20px; line-height: 1;
+  transition: background .15s, color .15s;
+}
+.back:hover, .back:focus-visible { background: var(--accent); color: #fff; }
+.brand { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--text); }
 .brand img { width: 38px; height: 38px; }
 .brand span { font-size: 25px; font-weight: 700; }
 .brand:hover, .brand:focus-visible { color: var(--text); }
@@ -126,8 +130,8 @@ dialog.lightbox::backdrop { background: rgba(0,0,0,.92); }
   h1, .page-title { font-size: 30px; }
   .entry-title { font-size: 28px; }
   h2 { font-size: 26px; }
-  .topbar { padding: 6px 20px; }
-  .brand { padding: 16px 20px; }
+  .brand-row { padding: 16px 56px; }
+  .back { left: 20px; width: 30px; height: 30px; font-size: 17px; }
   .brand span { font-size: 22px; }
   .menu-toggle {
     display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;

@@ -399,12 +399,16 @@
      display: inline-block;
       text-align: center;
    }
-   /* Odkaz zpět na rozcestník (stejný styl jako na podstránkách) */
+   /* Odkaz zpět na rozcestník: šipka v kolečku vedle loga */
+   .header-left { justify-self: start; display: flex; align-items: center; gap: 10px; }
    .back {
-     display: inline-block; color: #1a5fb4; text-decoration: none; padding: 2px 12px;
-     border: 1px solid #1a5fb4; border-radius: 999px; background: #eef4fc; margin-bottom: 16px;
+     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+     width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box;
+     color: #1a5fb4; text-decoration: none; font-size: 1.2em; line-height: 1;
+     border: 1px solid #1a5fb4; background: transparent;
      transition: background .15s, color .15s;
    }
+   @media (max-width: 768px) { .header-left { gap: 6px; } .back { width: 30px; height: 30px; font-size: 1em; } }
    .back:hover, .back:focus-visible { background: #1a5fb4; color: #fff; }
    /* Partneři: sbalitelný panel nad rozvrhem */
    .partners { margin-bottom: 16px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden; }
@@ -528,10 +532,12 @@
 </head>
 <body>
   <div class="container">
-    <a class="back" href="./">&larr; Rozcestník</a>
     <div class="header">
-      <div class="header-logo">
-        <img src="logo.png" alt="TJ Sokol Vratimov">
+      <div class="header-left">
+        <a class="back" href="./" aria-label="Zpět na rozcestník" title="Rozcestník">&larr;</a>
+        <div class="header-logo">
+          <img src="logo.png" alt="TJ Sokol Vratimov">
+        </div>
       </div>
       <div class="header-content">
         <h1>TJ Sokol Vratimov</h1>
