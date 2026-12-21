@@ -48,7 +48,10 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{nadpis}}"
     identifier_field: nadpis
     summary: "{{datum | date('D. M. YYYY')}} – {{nadpis}}"
-    sortable_fields: [datum, nadpis]
+    sortable_fields:
+      - field: datum
+        default_sort: desc
+      - nadpis
     preview_path: "sokol/aktualita.html?id={{slug}}"
     fields:
       - { name: nadpis, label: Nadpis, widget: string }
