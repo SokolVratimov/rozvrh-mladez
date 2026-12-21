@@ -45,6 +45,38 @@
     }
   });
   CMS.registerPreviewTemplate("aktuality", AktualitaPreview);
+
+  // Před uložením srovná fork autora s hlavním repem („Sync fork“). Decap zakládá
+  // větev ve forku z aktuálního commitu hlavního repa a když fork zaostává
+  // (scraper commituje do main často), uložení selže. Chyba synchronizace
+  // uložení neblokuje.
+  const HLAVNI_REPO = "richardcizovsky/rozvrh-mladez";
+  CMS.registerEventListener({
+    name: "preSave",
+    handler: async () => {
+      try {
+        const token = JSON.parse(localStorage.getItem("decap-cms-user") || "{}").token;
+        if (!token) return;
+        const api = (path, opts = {}) => fetch(`https://api.github.com${path}`, {
+          ...opts,
+          headers: { Authorization: `token ${token}`, Accept: "application/vnd.github+json" }
+        });
+        const user = await (await api("/user")).json();
+        if (!user.login || user.login.toLowerCase() === HLAVNI_REPO.split("/")[0]) return;
+        const fork = await api(`/repos/${user.login}/${HLAVNI_REPO.split("/")[1]}`);
+        if (!fork.ok) return;
+        const info = await fork.json();
+        if (!info.fork || info.parent?.full_name !== HLAVNI_REPO) return;
+        const res = await api(`/repos/${info.full_name}/merge-upstream`, {
+          method: "POST",
+          body: JSON.stringify({ branch: info.default_branch })
+        });
+        if (!res.ok) console.warn("Synchronizace forku se nepovedla:", res.status, await res.text());
+      } catch (e) {
+        console.warn("Synchronizace forku se nepovedla:", e);
+      }
+    }
+  });
 </script>
 </body>
 </html>

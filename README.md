@@ -268,6 +268,8 @@ jako pull request. Na web se aktualita dostane jen po mergi PR správcem.
   (`startup_failure`); povoluje ho policy v Settings → Actions → Policies, omezená jen na tento workflow
 - náhled nepublikované aktuality: `sokol/aktualita.html?pr=ČÍSLO_PR` (načítá soubory z forku autora přes GitHub API)
 - úprava publikované aktuality vytvoří nový PR, takže znovu prochází schválením
+- před každým uložením `admin/index.html` (událost `preSave`) zavolá `merge-upstream` a srovná fork autora
+  s `main`; jinak by uložení selhalo, protože fork kvůli častým commitům scraperu zaostává
 
 ### Jednorázové nastavení přihlášení
 
