@@ -7,8 +7,8 @@ backend:
   # Publikovat (mergnout PR) může jen správce repa.
   open_authoring: true
   auth_scope: public_repo
-  # Adresa OAuth Workeru na Cloudflare (oauth/worker.js), doplň po nasazení
-  base_url: https://tjsokolvratimov-oauth.EXAMPLE.workers.dev
+  # Adresa OAuth Workeru na Cloudflare (oauth/worker.js)
+  base_url: https://tjsokolvratimov-oauth.cizovsky.workers.dev
   auth_endpoint: auth
   commit_messages:
     create: "Aktualita: nová {{slug}}"

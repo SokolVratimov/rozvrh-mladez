@@ -1,5 +1,5 @@
-// OAuth proxy pro přihlášení do editoru článků (Decap CMS) přes GitHub.
-// Nasazení: Cloudflare Workers (zdarma), postup je v README v sekci „Články“.
+// OAuth proxy pro přihlášení do editoru aktualit (Decap CMS) přes GitHub.
+// Nasazení: Cloudflare Workers (zdarma), postup je v README v sekci „Aktuality“.
 //
 // Proměnné prostředí Workeru:
 //   GITHUB_CLIENT_ID      – Client ID z GitHub OAuth App
