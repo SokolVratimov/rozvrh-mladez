@@ -456,6 +456,14 @@
    .partner:has(.partner-caption) img { flex: 1; min-height: 0; }
    .partner-caption { color: #2c3e50; font-weight: 700; font-size: 0.85em; letter-spacing: 0.15em; line-height: 1; }
    @media (max-width: 768px) { .partner { width: calc(50% - 7px); } }
+   /* Aktuality: plakáty */
+    .news-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 20px; padding: 16px 20px 20px; border-top: 1px solid #e0e0e0; }
+    .news-item { margin: 0; width: 100%; max-width: 420px; text-align: center; }
+    .news-item button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+    .news-item img { display: block; width: 100%; height: auto; }
+    .news-item figcaption { margin-top: 10px; color: #2c3e50; line-height: 1.7; }
+    .news-item a { color: #1a5fb4; text-decoration: none; white-space: nowrap; }
+    .news-item a:hover { text-decoration: underline; }
    /* O nás */
     .club-photo { margin: 0; padding: 16px 20px 0; border-top: 1px solid #e0e0e0; }
     .club-photo img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 365; object-fit: cover; border-radius: 8px; background: #e8ecea; }
@@ -743,20 +751,12 @@
       <!-- Fotka sokolovny: loading="lazy" uvnitř sbaleného <details> = náhled (720 px, ~45 kB)
            se stáhne až po rozbalení; plná verze (1280 px, ~135 kB) až po kliknutí -->
       <figure class="club-photo">
-        <button type="button" id="clubPhotoBtn" aria-label="Zvětšit fotku: Sokolovna Vratimov">
+        <button type="button" class="zoom" data-full="foto/hala.webp" data-caption="Sokolovna Vratimov" aria-label="Zvětšit fotku: Sokolovna Vratimov">
           <img src="foto/nahled/hala.webp"
                width="720" height="365" loading="lazy" decoding="async"
                alt="Sokolovna TJ Sokol Vratimov">
         </button>
       </figure>
-      <!-- Prohlížeč fotky na celou obrazovku (stejný jako ve fotogalerii) -->
-      <dialog class="lightbox" id="lightbox" aria-label="Prohlížeč fotky">
-        <div class="lb-inner">
-          <img id="lbImg" alt="">
-          <div class="lb-caption">Sokolovna Vratimov</div>
-          <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Zavřít">✕</button>
-        </div>
-      </dialog>
       <div id="clubInfo" class="club-info"><p class="today-info">Načítání dat...</p></div>
     </details>
 
@@ -782,6 +782,31 @@
 
       </div>
     </details>
+
+    <!-- Aktuality (výchozí stav: rozbaleno). Další plakát přidejte jako další <figure class="news-item">
+         (plná verze ve foto/, náhled 720 px ve foto/nahled/) -->
+    <details class="partners" open>
+      <summary>Aktuality</summary>
+      <div class="news-list">
+        <figure class="news-item">
+          <button type="button" class="zoom" data-full="foto/nabor-2015-2016.webp" data-caption="Nábor – ročníky 2015 a 2016" aria-label="Zvětšit plakát: Nábor nových volejbalistů">
+            <img src="foto/nahled/nabor-2015-2016.webp" width="720" height="1080" loading="lazy" decoding="async"
+                 alt="Hledáme nové volejbalisty! Nábor dívek a chlapců, ročníky 2015 a 2016. Přijď si zahrát volejbal, poznat nové kamarády a zažít spoustu sportovní zábavy!">
+          </button>
+          <figcaption>Tomáš Kavala <a href="tel:+420602600095">+420 602 600 095</a><br>
+            Michaela Cocca <a href="tel:+420774845922">+420 774 845 922</a></figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <!-- Prohlížeč fotky a plakátů na celou obrazovku (mimo <details>, aby šel otevřít i ze sbalených) -->
+    <dialog class="lightbox" id="lightbox" aria-label="Prohlížeč fotky">
+      <div class="lb-inner">
+        <img id="lbImg" alt="">
+        <div class="lb-caption" id="lbCaption"></div>
+        <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Zavřít">✕</button>
+      </div>
+    </dialog>
 
     <footer>
       <!-- Ikony jsou uložené lokálně v logos/ikony/ (40 px WebP), FB a Instagram z Font Awesome -->
@@ -1156,12 +1181,16 @@
       }
     };
     setInterval(maybeRefreshStatic, 30000);
-    // Fotka sokolovny v sekci O nás – prohlížeč na celou obrazovku, plná fotka se stáhne až po kliknutí
+    // Fotka sokolovny a plakáty – prohlížeč na celou obrazovku, plná verze se stáhne až po kliknutí
     (() => {
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lbImg');
-      document.getElementById('clubPhotoBtn').addEventListener('click', () => {
-        if (!lbImg.getAttribute('src')) { lbImg.src = 'foto/hala.webp'; lbImg.alt = 'Sokolovna TJ Sokol Vratimov'; }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('button.zoom');
+        if (!btn) return;
+        lbImg.src = btn.dataset.full;
+        lbImg.alt = btn.querySelector('img').alt;
+        document.getElementById('lbCaption').textContent = btn.dataset.caption;
         lb.showModal();
       });
       document.getElementById('lbClose').addEventListener('click', () => lb.close());

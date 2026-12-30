@@ -192,6 +192,7 @@ Script je spouštěn automaticky prostřednictvím GitHub Actions každých 5 mi
 
 Stránka `volejbal.html`:
 - Zobrazuje statický rozvrh tréninků
+- Sekce **"Aktuality"** (mezi Partnery a zápatím) ukazuje plakáty; další se přidá jako `<figure class="news-item">` (obrázek ve `foto/`, náhled 720 px ve `foto/nahled/`)
 - Zobrazuje sekci **"Aktuální a budoucí zápasy"** (8 dní dopředu) - plánované zápasy od dnešího dne
   - Dnešní zápasy zobrazují řádek s výsledky a sety
   - Budoucí zápasy (ne dnešní) zobrazují jen týmy bez výsledků
