@@ -71,6 +71,7 @@ Všechny stránky (rozcestník, volejbal i Sokol) drží podobný vzhled. Při �
 - patička zaoblená, `rgba(44,62,80,0.5)` s bílým textem,
 - boxy a panely zaoblené (`border-radius: 8px`) s jemným stínem (`0 4px 15px rgba(0,0,0,0.08)`),
 - bílé plochy částečně průhledné (na Sokolu jako záhlaví, `rgba(255,255,255,0.8)`),
+- menu Sokola jako červený pruh s tučnými bílými položkami (aktivní v bílém poli), na mobilu červené tlačítko Menu,
 - odkaz zpět jako červená šipka v průhledném kolečku,
 - přehledy (kontakty, rozpis hodin, ceník) jako bílé zaoblené karty s červeným horním pruhem,
 - aktuality jako kompaktní karty s červeným horním pruhem; samotný odkaz na Rajče na vlastním řádku se zobrazí jako červené tlačítko (`sokolMarkdown` v `layout.js`).

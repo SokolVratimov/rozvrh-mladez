@@ -64,6 +64,14 @@ p { margin: 0 0 1.5em; }
 .main-nav ul { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; list-style: none; margin: 0; padding: 0 40px; }
 .main-nav a { display: block; line-height: 60px; font-size: 15px; color: var(--text-2); text-decoration: none; }
 .main-nav a:hover, .main-nav a:focus-visible, .main-nav a[aria-current="page"] { color: var(--accent); }
+/* Širší displej: výrazný červený pruh jako tlačítko Menu na mobilu */
+@media (min-width: 769px) {
+  .main-nav ul { background: var(--accent); padding: 8px 26px; }
+  .main-nav a { line-height: 38px; padding: 0 14px; border-radius: var(--radius); font-size: 16px; font-weight: 700; color: #fff; }
+  .main-nav a:hover, .main-nav a:focus-visible { background: #c10018; color: #fff; }
+  .main-nav a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .main-nav a[aria-current="page"] { background: #fff; color: var(--accent); }
+}
 
 /* Obsah a postranní panel */
 .site-content { display: flex; align-items: flex-start; gap: 20px; margin-top: 20px; }
@@ -226,7 +234,7 @@ dialog.lightbox::backdrop { background: rgba(0,0,0,.92); }
 
 /* Užší okno, kam se menu nevejde na jeden řádek */
 @media (min-width: 769px) and (max-width: 980px) {
-  .main-nav ul { justify-content: center; column-gap: 32px; }
+  .main-nav ul { justify-content: center; column-gap: 8px; }
 }
 
 @media (max-width: 768px) {
