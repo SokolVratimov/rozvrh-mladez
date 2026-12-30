@@ -23,9 +23,11 @@ rozvrh-mladez/
 │   ├── aktualita.html      # Detail aktuality (?id=…) a náhled z pull requestu (?pr=…)
 │   ├── aktuality/          # Aktuality jako JSON (píše je editor v admin/)
 │   ├── aktuality.json      # Seznam aktualit (generuje build_aktuality.py)
-│   ├── zpravy-z-valne-hromady.html, pronajem-sportovist.html, o-nas.html,
+│   ├── o-nas.html          # O nás včetně Zpráv z Valné hromady (#valna-hromada)
+│   ├── zpravy-z-valne-hromady.html   # Jen přesměrování staré adresy na O nás
+│   ├── pronajem-sportovist.html,
 │   ├── kontakt.html, rozpis-hodin.html, historie.html   # Statické stránky
-│   ├── fotogalerie.html    # Galerie (?g=…), data ve fotogalerie.json, fotky v foto/<galerie>/
+│   ├── fotogalerie.html    # Galerie (?g=…), data ve fotogalerie.json, fotky v foto/<galerie>/; titulky alb z Rajče v foto/turnaje/
 │   ├── img/                # Obrázky webu, img/aktuality/ = obrázky k aktualitám (nahrává editor)
 │   └── soubory/            # PDF ke stažení
 ├── admin/                  # Editor aktualit Decap CMS (index.html + config.yml)
@@ -59,6 +61,21 @@ jmenuje **Pronájem sportovišť**. Stránky jsou obyčejné statické HTML – 
 Hlavičku, menu, boční panel a patičku vkládá `sokol/layout.js` (`sokolHlavicka()`, `sokolPanel()`,
 `sokolPaticka()`), aktivní položku menu určuje `<body data-stranka="…">`. Novou položku menu přidej
 do pole v `layout.js`.
+
+## Jednotná grafika
+
+Všechny stránky (rozcestník, volejbal i Sokol) drží podobný vzhled. Při úpravách a nových stránkách dodržuj:
+
+- na pozadí lehce zesvětlená fotka budovy jako pevná vrstva (`body::before`, `position: fixed`), ne `background-attachment`,
+- záhlaví odsazené od horního okraje (40 px, na mobilu 10 px), aby bylo vidět zaoblení,
+- patička zaoblená, `rgba(44,62,80,0.5)` s bílým textem,
+- boxy a panely zaoblené (`border-radius: 8px`) s jemným stínem (`0 4px 15px rgba(0,0,0,0.08)`),
+- bílé plochy částečně průhledné (na Sokolu jako záhlaví, `rgba(255,255,255,0.8)`),
+- odkaz zpět jako červená šipka v průhledném kolečku,
+- přehledy (kontakty, rozpis hodin, ceník) jako bílé zaoblené karty s červeným horním pruhem,
+- aktuality jako kompaktní karty s červeným horním pruhem; samotný odkaz na Rajče na vlastním řádku se zobrazí jako červené tlačítko (`sokolMarkdown` v `layout.js`).
+
+Na stránkách Sokola jsou tyto hodnoty v proměnných `--panel`, `--radius` a `--shadow` v `sokol/sokol.css`.
 
 ## Lokální náhled stránky
 

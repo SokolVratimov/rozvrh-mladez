@@ -21,6 +21,7 @@ Static GitHub Pages site (custom domain in `CNAME`) with the training schedule a
 - Preview the site: `python3 -m http.server`. `fetch` of `current.json` does not work from `file://`.
 
 ## Conventions
+- Keep a consistent look across all pages (landing, volleyball, Sokol): photo background, panels with `border-radius: 8px` and `box-shadow: 0 4px 15px rgba(0,0,0,0.08)`, semi-transparent white surfaces, red back arrow in a transparent circle. In `sokol/` use `--panel`, `--radius`, `--shadow` from `sokol.css`. See README section "Jednotná grafika".
 - Keep the Python script free of external dependencies.
 - Constants `DAYS_AHEAD` and `DAYS_BACK` control the date window. If you change them, update the README and the section titles in `volejbal.html`.
 - If you change the JSON schema, update the scraper, `volejbal.html` and the README together.

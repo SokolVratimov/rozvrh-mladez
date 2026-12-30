@@ -1,6 +1,19 @@
 {
   "galerie": [
     {
+      "id": "akce-pro-deti",
+      "nazev": "Akce pro děti",
+      "sekce": [
+        {
+          "nadpis": "",
+          "fotky": [
+            "img-4820",
+            "20220903-153209"
+          ]
+        }
+      ]
+    },
+    {
       "id": "areal-sokolovny",
       "nazev": "Areál sokolovny",
       "sekce": [

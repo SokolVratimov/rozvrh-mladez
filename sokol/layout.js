@@ -3,11 +3,10 @@
 (function () {
   const MENU = [
     ["aktuality", "./", "Aktuality"],
-    ["valna-hromada", "zpravy-z-valne-hromady.html", "Zprávy z Valné hromady"],
     ["pronajem", "pronajem-sportovist.html", "Pronájem sportovišť"],
-    ["o-nas", "o-nas.html", "O nás"],
-    ["kontakt", "kontakt.html", "Kontakt"],
     ["rozpis", "rozpis-hodin.html", "Rozpis hodin"],
+    ["kontakt", "kontakt.html", "Kontakty"],
+    ["o-nas", "o-nas.html", "O nás"],
     ["fotogalerie", "fotogalerie.html", "Fotogalerie"],
     ["historie", "historie.html", "Historie Sokola"]
   ];
@@ -28,6 +27,9 @@
             <img src="img/sokol-logo.png" alt="" width="38" height="38">
             <span>TJ Sokol Vratimov</span>
           </a>
+          <a class="fb-icon" href="https://www.facebook.com/tjsokolvratimov" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.08V12h3.02V9.36c0-2.99 1.79-4.64 4.52-4.64 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/></svg>
+          </a>
         </div>
         <nav class="main-nav" aria-label="Hlavní menu">
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-ikona" aria-hidden="true"></span>Menu</button>
@@ -47,12 +49,14 @@
       <aside class="sidebar">
         <div class="box">
           <h2>Tělocvičná jednota Sokol Vratimov</h2>
-          <p>Sokolská 290/16, Vratimov 739 32</p>
-          <a href="https://mapy.cz/zakladni?source=firm&amp;id=2137848&amp;ds=2&amp;x=18.3085003&amp;y=49.7733036&amp;z=17" target="_blank" rel="noopener">
+          <address class="adresa">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            <span><strong>Sokolská 290/16</strong><br>739 32 Vratimov</span>
+          </address>
+          <a class="mapa" href="https://mapy.cz/zakladni?source=firm&amp;id=2137848&amp;ds=2&amp;x=18.3085003&amp;y=49.7733036&amp;z=17" target="_blank" rel="noopener">
             <img src="img/mapa.webp" alt="Mapa – Sokolovna Vratimov" width="280" height="450" loading="lazy">
+            <span>Otevřít v Mapy.cz &rarr;</span>
           </a>
-          <img src="img/img-4820.webp" alt="Děti na akci Sokola" width="768" height="512" loading="lazy">
-          <img src="img/20220903-153209.webp" alt="Areál Sokola Vratimov" width="576" height="768" loading="lazy">
         </div>
       </aside>`);
   };
@@ -121,7 +125,23 @@
     (a.autor ? ` autor: ${sokolEsc(a.autor)}` : "");
 
   // Markdown -> bezpečné HTML (vyžaduje marked a DOMPurify načtené na stránce)
-  window.sokolMarkdown = md => DOMPurify.sanitize(marked.parse(md || ""));
+  window.sokolMarkdown = md => {
+    const t = document.createElement("template");
+    // Editor může v adrese uložit podtržítko jako \_, což by odkaz rozbilo
+    const text = (md || "").replace(/https?:\/\/\S+/g, u => u.replace(/\\_/g, "_"));
+    t.innerHTML = DOMPurify.sanitize(marked.parse(text));
+    // Samotný odkaz na Rajče (na vlastním řádku) se zobrazí jako tlačítko
+    const konecRadku = (n, hrana) => !n || n.nodeName === "BR" || (n.nodeType === 3 && hrana.test(n.textContent));
+    t.content.querySelectorAll('a[href*="rajce.idnes.cz"]').forEach(a => {
+      const href = a.getAttribute("href");
+      if ((a.textContent !== href && encodeURI(a.textContent) !== href) || !konecRadku(a.previousSibling, /\n\s*$/) || !konecRadku(a.nextSibling, /^\s*\n/)) return;
+      const album = /\/album\/([^/?#]+)/.exec(href);
+      a.textContent = "Fotky na Rajčeti" + (album ? `: ${album[1].replace(/[-_]/g, " ")}` : "") + " \u2192";
+      a.className = "tlacitko";
+      a.title = href;
+    });
+    return t.innerHTML;
+  };
 
   window.sokolPaticka = function () {
     vlozit(`<footer class="site-footer">&copy; ${new Date().getFullYear()} TJ Sokol Vratimov</footer>`);
