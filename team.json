@@ -17392,13 +17392,13 @@
                 "guestPosition": 5,
                 "hallResponse": {
                   "hallDetail": {
-                    "name": "SPŠ Stavební Ostrava"
+                    "name": "SŠSS Krakovská "
                   },
-                  "id": 1118,
+                  "id": 699,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "orange",
-                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                  "type": "green",
+                  "value": "SŠSS Krakovská  - Krakovská 1095 Ostrava - Hrabůvka"
                 },
                 "homeId": 95691,
                 "homeName": "Volejbal Ostrava C",
@@ -17520,13 +17520,13 @@
                 "guestPosition": 6,
                 "hallResponse": {
                   "hallDetail": {
-                    "name": "SPŠ Stavební Ostrava"
+                    "name": "SŠSS Krakovská "
                   },
-                  "id": 1118,
+                  "id": 699,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "orange",
-                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                  "type": "green",
+                  "value": "SŠSS Krakovská  - Krakovská 1095 Ostrava - Hrabůvka"
                 },
                 "homeId": 95691,
                 "homeName": "Volejbal Ostrava C",
@@ -17648,13 +17648,13 @@
                 "guestPosition": 3,
                 "hallResponse": {
                   "hallDetail": {
-                    "name": "SPŠ Stavební Ostrava"
+                    "name": "SŠSS Krakovská "
                   },
-                  "id": 1118,
+                  "id": 699,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "orange",
-                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                  "type": "green",
+                  "value": "SŠSS Krakovská  - Krakovská 1095 Ostrava - Hrabůvka"
                 },
                 "homeId": 95691,
                 "homeName": "Volejbal Ostrava C",
@@ -17880,13 +17880,13 @@
                 "guestPosition": 1,
                 "hallResponse": {
                   "hallDetail": {
-                    "name": "SPŠ Stavební Ostrava"
+                    "name": "SŠSS Krakovská "
                   },
-                  "id": 1118,
+                  "id": 699,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "orange",
-                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                  "type": "green",
+                  "value": "SŠSS Krakovská  - Krakovská 1095 Ostrava - Hrabůvka"
                 },
                 "homeId": 95691,
                 "homeName": "Volejbal Ostrava C",
@@ -18084,13 +18084,13 @@
                 "guestPosition": 4,
                 "hallResponse": {
                   "hallDetail": {
-                    "name": "SPŠ Stavební Ostrava"
+                    "name": "SŠSS Krakovská "
                   },
-                  "id": 1118,
+                  "id": 699,
                   "sportsFieldDetail": null,
                   "target": "hall",
-                  "type": "orange",
-                  "value": "SPŠ Stavební Ostrava - Středoškolská 2992 Ostrava - Zábřeh"
+                  "type": "green",
+                  "value": "SŠSS Krakovská  - Krakovská 1095 Ostrava - Hrabůvka"
                 },
                 "homeId": 95691,
                 "homeName": "Volejbal Ostrava C",
@@ -22478,5 +22478,5 @@
     "start": null,
     "total": 7
   },
-  "updated": "2026-12-21T20:37+01:00"
+  "updated": "2026-12-30T16:41+01:00"
 }
