@@ -1,10 +1,6 @@
 {
-  "updated": "2026-12-30 00:10",
+  "updated": "2026-12-31 02:13",
   "days": [
-    {
-      "date": "2026-12-30",
-      "matches": []
-    },
     {
       "date": "2026-12-31",
       "matches": []
@@ -31,6 +27,14 @@
     },
     {
       "date": "2027-01-06",
+      "matches": []
+    },
+    {
+      "date": "2027-01-07",
+      "matches": []
+    },
+    {
+      "date": "2027-01-08",
       "matches": [
         {
           "skupina": "OV-U16Z",
@@ -42,10 +46,6 @@
           "href": "https://ezapis.cvf.cz/online/view.php?match=962713"
         }
       ]
-    },
-    {
-      "date": "2027-01-07",
-      "matches": []
     }
   ],
   "past_days": []
