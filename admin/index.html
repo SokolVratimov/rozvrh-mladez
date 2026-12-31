@@ -11,6 +11,7 @@
 <!-- Editor aktualit (Decap CMS). Konfigurace je v admin/config.yml. -->
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 <script src="../sokol/layout.js"></script>
+<script src="../volejbal-aktualita.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <script>
@@ -44,6 +45,25 @@
     }
   });
   CMS.registerPreviewTemplate("aktuality", AktualitaPreview);
+
+  // Náhled volejbalové aktuality: stejné vykreslení jako na volejbal.html
+  CMS.registerPreviewStyle(new URL("../volejbal-aktualita.css", location.href).href);
+  const VolejbalPreview = createClass({
+    render() {
+      const entry = this.props.entry;
+      const get = key => entry.getIn(["data", key]) || "";
+      const datum = get("datum");
+      const clanek = volejbalAktualita({
+        nadpis: get("nadpis") || "Nadpis aktuality",
+        datum: datum instanceof Date ? datum.toLocaleDateString("sv-SE") : datum,
+        obrazek: get("obrazek"),
+        text: get("text")
+      }, src => this.props.getAsset(src).toString());
+      return h("div", { style: { maxWidth: 460, margin: "20px auto", padding: 20, background: "#fff" },
+        dangerouslySetInnerHTML: { __html: clanek.outerHTML } });
+    }
+  });
+  CMS.registerPreviewTemplate("volejbal", VolejbalPreview);
 
   // Před uložením srovná fork autora s hlavním repem („Sync fork“). Decap zakládá
   // větev ve forku z aktuálního commitu hlavního repa a když fork zaostává

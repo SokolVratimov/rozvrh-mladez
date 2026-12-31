@@ -40,15 +40,21 @@ jobs:
             exit 0
           fi
 
-          other=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename' \
-            | grep -vE '^sokol/(aktuality|img/aktuality)/' || true)
+          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')
+          other=$(echo "$files" \
+            | grep -vE '^(sokol/(aktuality|img/aktuality)/|volejbal-aktuality/([^/]+\.json$|img/))' || true)
           if [ -n "$other" ]; then
             printf '⚠️ Tento PR mění i soubory mimo aktuality – před schválením je zkontroluj:\n\n```\n%s\n```\n' "$other" \
               | gh pr comment "$PR" -R "$REPO" -F -
           fi
 
+          url="https://tjsokolvratimov.cz/sokol/aktualita.html?pr=$PR"
+          if echo "$files" | grep -qE '^volejbal-aktuality/[^/]+\.json$'; then
+            url="https://tjsokolvratimov.cz/volejbal.html?pr=$PR"
+          fi
+
           if [ "$ACTION" != "synchronize" ]; then
-            gh pr comment "$PR" -R "$REPO" -b "@$OWNER 👀 Náhled aktuality: https://tjsokolvratimov.cz/sokol/aktualita.html?pr=$PR
+            gh pr comment "$PR" -R "$REPO" -b "@$OWNER 👀 Náhled aktuality: $url
 
           Schválení = **Merge pull request**. Do pár minut se aktualita objeví na webu."
           fi

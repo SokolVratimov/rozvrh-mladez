@@ -37,8 +37,8 @@ slug:
 
 collections:
   - name: aktuality
-    label: Aktuality
-    label_singular: Aktualita
+    label: Aktuality Sokol
+    label_singular: Aktualita Sokol
     description: Aktuality na web TJ Sokol Vratimov (stránka Sokol). Po odeslání ke kontrole aktualitu schválí správce.
     folder: sokol/aktuality
     format: json
@@ -78,4 +78,46 @@ collections:
         label: Text
         widget: markdown
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+
+  - name: volejbal
+    label: Aktuality volejbal
+    label_singular: Aktualita volejbal
+    description: Aktuality na stránku Volejbal. Zobrazuje se vždy nejnovější, na starší se přechází šipkami. Po odeslání ke kontrole aktualitu schválí správce.
+    folder: volejbal-aktuality
+    media_folder: /volejbal-aktuality/img
+    public_folder: /volejbal-aktuality/img
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{nadpis}}"
+    identifier_field: nadpis
+    summary: "{{datum | date('D. M. YYYY')}} – {{nadpis}}"
+    sortable_fields:
+      - field: datum
+        default_sort: desc
+      - nadpis
+    preview_path: volejbal.html
+    fields:
+      - { name: nadpis, label: Nadpis, widget: string }
+      - name: datum
+        label: Datum
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: D. M. YYYY
+        time_format: false
+        default: "{{now}}"
+      - name: obrazek
+        label: Plakát nebo obrázek
+        hint: Nepovinné. Na webu se dá kliknutím zvětšit.
+        widget: image
+        required: false
+        choose_url: false
+      - name: text
+        label: Text
+        hint: Nepovinný. Telefonní čísla ve tvaru +420 123 456 789 budou na webu klikací.
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, bulleted-list, numbered-list]
         editor_components: [image]

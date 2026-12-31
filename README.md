@@ -17,6 +17,9 @@ rozvrh-mladez/
 ├── foto/                   # Fotky volejbalu ve WebP (1920 px), náhledy v foto/nahled/ (720 px)
 ├── logo.png                # Logo volejbalu
 ├── current.json            # Zápasy z eZapis (generuje se automaticky)
+├── volejbal-aktuality/     # Volejbalové aktuality jako JSON, obrázky v img/ (píše je editor v admin/)
+├── volejbal-aktuality.json # Seznam volejbalových aktualit (generuje build_aktuality.py)
+├── volejbal-aktualita.js, .css   # Vykreslení volejbalové aktuality
 ├── sokol/                  # Web TJ Sokol Vratimov (převzatý ze sokolvratimov.cz)
 │   ├── sokol.css, layout.js   # Společný vzhled, hlavička, menu, boční panel, patička, prohlížeč fotek
 │   ├── index.html          # Aktuality (seznam, ?strana=N)
@@ -192,7 +195,7 @@ Script je spouštěn automaticky prostřednictvím GitHub Actions každých 5 mi
 
 Stránka `volejbal.html`:
 - Zobrazuje statický rozvrh tréninků
-- Sekce **"Aktuality"** (mezi Partnery a zápatím) ukazuje plakáty; další se přidá jako `<figure class="news-item">` (obrázek ve `foto/`, náhled 720 px ve `foto/nahled/`)
+- sekce **Aktuality** na `volejbal.html` (mezi partnery a zápatím): vždy jedna aktualita, na starší šipkami; obrázek se kliknutím zvětší.
 - Zobrazuje sekci **"Aktuální a budoucí zápasy"** (8 dní dopředu) - plánované zápasy od dnešího dne
   - Dnešní zápasy zobrazují řádek s výsledky a sety
   - Budoucí zápasy (ne dnešní) zobrazují jen týmy bez výsledků
@@ -287,6 +290,10 @@ jako pull request. Na web se aktualita dostane jen po mergi PR správcem.
   Běží přes `pull_request_target`, který GitHub na veřejných repech ve výchozím stavu blokuje
   (`startup_failure`); povoluje ho policy v Settings → Actions → Policies, omezená jen na tento workflow
 - náhled nepublikované aktuality: `sokol/aktualita.html?pr=ČÍSLO_PR` (načítá soubory z forku autora přes GitHub API)
+- volejbalová aktualita = `volejbal-aktuality/RRRR-MM-DD-nazev.json` (pole `nadpis`, `datum`, `obrazek`, `text`),
+  obrázky v `volejbal-aktuality/img/`; stejný workflow sestaví `volejbal-aktuality.json`. `volejbal.html` zobrazí vždy
+  nejnovější (podle data), na starší se přechází šipkami. Vykreslení je ve `volejbal-aktualita.js` a `.css`
+  (společné s náhledem v editoru), náhled nepublikované: `volejbal.html?pr=ČÍSLO_PR`
 - úprava publikované aktuality vytvoří nový PR, takže znovu prochází schválením
 - před každým uložením `admin/index.html` (událost `preSave`) zavolá `merge-upstream` a srovná fork autora
   s `main`; jinak by uložení selhalo, protože fork kvůli častým commitům scraperu zaostává
@@ -322,7 +329,7 @@ nahrané soubory zůstanou v historii repa.
 
 Přijde notifikace o novém PR s komentářem s odkazem na náhled. Schválení = **Merge pull request**
 (i v mobilní aplikaci GitHub), zamítnutí = **Close**. Smazat publikovanou aktualitu můžeš v editoru
-(jako správce) nebo smazáním souboru v `sokol/aktuality/`.
+(jako správce) nebo smazáním souboru v `sokol/aktuality/` či `volejbal-aktuality/`.
 
 ### Lokální test editoru
 
