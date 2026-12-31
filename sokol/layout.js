@@ -124,6 +124,24 @@
     `<time datetime="${sokolEsc(a.datum)}">${sokolDatum(a.datum)}</time>` +
     (a.autor ? ` autor: ${sokolEsc(a.autor)}` : "");
 
+  // Telefonní čísla v textu udělá klikací (autor je nemusí zadávat jako odkaz)
+  const TELEFON_RE = /(\+420(?:[ \u00a0]?\d{3}){3})/;
+  function odkazyNaTelefon(koren) {
+    const texty = [];
+    const projit = document.createTreeWalker(koren, NodeFilter.SHOW_TEXT);
+    while (projit.nextNode()) {
+      const n = projit.currentNode;
+      if (!n.parentElement?.closest("a") && TELEFON_RE.test(n.textContent)) texty.push(n);
+    }
+    texty.forEach(n => n.replaceWith(...n.textContent.split(TELEFON_RE).map((cast, i) => {
+      if (i % 2 === 0) return cast;
+      const a = document.createElement("a");
+      a.href = `tel:${cast.replace(/\s/g, "")}`;
+      a.textContent = cast;
+      return a;
+    })));
+  }
+
   // Markdown -> bezpečné HTML (vyžaduje marked a DOMPurify načtené na stránce)
   window.sokolMarkdown = md => {
     const t = document.createElement("template");
@@ -140,6 +158,7 @@
       a.className = "tlacitko";
       a.title = href;
     });
+    odkazyNaTelefon(t.content);
     return t.innerHTML;
   };
 

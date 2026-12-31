@@ -1,25 +1,6 @@
 // Vykreslení volejbalové aktuality, společné pro volejbal.html a náhled v editoru (/admin/).
 // Vyžaduje marked, DOMPurify a sokol/layout.js (sokolMarkdown, sokolDatum).
 (() => {
-  const TELEFON_RE = /(\+420(?:[ \u00a0]?\d{3}){3})/;
-
-  // Telefonní čísla v textu udělá klikací (autor je nemusí zadávat jako odkaz)
-  function odkazyNaTelefon(koren) {
-    const texty = [];
-    const projit = document.createTreeWalker(koren, NodeFilter.SHOW_TEXT);
-    while (projit.nextNode()) {
-      const n = projit.currentNode;
-      if (!n.parentElement?.closest("a") && TELEFON_RE.test(n.textContent)) texty.push(n);
-    }
-    texty.forEach(n => n.replaceWith(...n.textContent.split(TELEFON_RE).map((cast, i) => {
-      if (i % 2 === 0) return cast;
-      const a = document.createElement("a");
-      a.href = `tel:${cast.replace(/\s/g, "")}`;
-      a.textContent = cast;
-      return a;
-    })));
-  }
-
   // a = data aktuality, obrazek = funkce pro úpravu adresy obrázku (náhledy)
   window.volejbalAktualita = (a, obrazek = src => src) => {
     const prvek = (tag, trida, text) => {
@@ -45,7 +26,6 @@
     const text = prvek("div", "news-text");
     text.innerHTML = sokolMarkdown(a.text);
     text.querySelectorAll("img").forEach(i => i.setAttribute("src", obrazek(i.getAttribute("src"))));
-    odkazyNaTelefon(text);
     clanek.append(text);
     return clanek;
   };
