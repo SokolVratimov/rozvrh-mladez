@@ -298,7 +298,8 @@ jako pull request. Na web se aktualita dostane jen po mergi PR správcem.
 - před každým uložením `admin/index.html` (událost `preSave`) zavolá `merge-upstream` a srovná fork autora
   s `main`; jinak by uložení selhalo, protože fork kvůli častým commitům scraperu zaostává.
   Protože v `main` se mění i soubory v `.github/workflows/`, potřebuje token scope `public_repo,workflow`
-  (`auth_scope` v `admin/config.yml`, povolený i v `oauth/worker.js`)
+  (nastavuje ho `oauth/worker.js`;
+  `auth_scope` v `admin/config.yml` musí zůstat `public_repo`, jinak se editor nenačte)
 
 ### Jednorázové nastavení přihlášení
 

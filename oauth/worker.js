@@ -7,7 +7,8 @@
 //   ALLOWED_ORIGINS       – povolené adresy webu oddělené čárkou,
 //                           např. "https://tjsokolvratimov.cz,http://localhost:8000"
 
-const SCOPES = new Set(["public_repo", "repo", "public_repo,user", "repo,user", "public_repo,workflow"]);
+// "workflow" je nutné, aby editor uměl synchronizovat fork autora i po změně souborů v .github/workflows/
+const SCOPE = "public_repo,workflow";
 
 export default {
   async fetch(request, env) {
@@ -19,12 +20,11 @@ export default {
 };
 
 function auth(url, env) {
-  const scope = SCOPES.has(url.searchParams.get("scope")) ? url.searchParams.get("scope") : "public_repo";
   const state = crypto.randomUUID();
   const params = new URLSearchParams({
     client_id: env.GITHUB_CLIENT_ID,
     redirect_uri: `${url.origin}/callback`,
-    scope,
+    scope: SCOPE,
     state,
     // GitHub vždy nabídne výběr účtu (jinak po odhlášení z editoru přihlásí stejný účet)
     prompt: "select_account",
