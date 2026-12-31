@@ -7,7 +7,7 @@
 //   ALLOWED_ORIGINS       – povolené adresy webu oddělené čárkou,
 //                           např. "https://tjsokolvratimov.cz,http://localhost:8000"
 
-const SCOPES = new Set(["public_repo", "repo", "public_repo,user", "repo,user"]);
+const SCOPES = new Set(["public_repo", "repo", "public_repo,user", "repo,user", "public_repo,workflow"]);
 
 export default {
   async fetch(request, env) {

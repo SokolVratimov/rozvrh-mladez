@@ -296,7 +296,9 @@ jako pull request. Na web se aktualita dostane jen po mergi PR správcem.
   (společné s náhledem v editoru), náhled nepublikované: `volejbal.html?pr=ČÍSLO_PR`
 - úprava publikované aktuality vytvoří nový PR, takže znovu prochází schválením
 - před každým uložením `admin/index.html` (událost `preSave`) zavolá `merge-upstream` a srovná fork autora
-  s `main`; jinak by uložení selhalo, protože fork kvůli častým commitům scraperu zaostává
+  s `main`; jinak by uložení selhalo, protože fork kvůli častým commitům scraperu zaostává.
+  Protože v `main` se mění i soubory v `.github/workflows/`, potřebuje token scope `public_repo,workflow`
+  (`auth_scope` v `admin/config.yml`, povolený i v `oauth/worker.js`)
 
 ### Jednorázové nastavení přihlášení
 

@@ -6,7 +6,9 @@ backend:
   # Autoři bez práv do repa pracují ve svém forku a aktualitu posílají jako pull request.
   # Publikovat (mergnout PR) může jen správce repa.
   open_authoring: true
-  auth_scope: public_repo
+  # "workflow" je nutné, aby šel fork autora synchronizovat i po změně souborů v .github/workflows/
+  # (stejná hodnota musí být povolená v oauth/worker.js)
+  auth_scope: public_repo,workflow
   # Adresa OAuth Workeru na Cloudflare (oauth/worker.js)
   base_url: https://tjsokolvratimov-oauth.cizovsky.workers.dev
   auth_endpoint: auth
